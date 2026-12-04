@@ -43,28 +43,34 @@ Opens in your browser at http://localhost:8501.
 - **Issues caught:** 5 (4 errors, 1 warning)
 - **Elapsed time:** `< 0.05s` in `--use-cache` mode; ~57s in live Gemini mode (`gemini-3.5-flash`). See `reports/benchmark.md`.
 
-## Testing on Unseen Data
-Tested on a new 12-item chapter ([`data/raw/newton_laws_raw.txt`](data/raw/newton_laws_raw.txt), tagged output [`data/tagged/newton_laws.json`](data/tagged/newton_laws.json)) with **8 planted errors**:
-1. Unbalanced braces in Q3 solution (`\text{ N$`)
-2. Missing figure `fig_force.png` in Q4
-3. Invalid answer `Ans: E` in Q5a
-4. Duplicate question number `5` (`5)` and `Q5a`)
-5. Missing solution in Q6
-6. Blank option `(c)` in Q7
-7. Unmatched `$` in Q8 stem
-8. Missing answer in Q9
+## Testing on unseen data
 
-- **First run:** Missed 2 errors (LLM silently dropped blank option `(c)` in Q7 and closed the unmatched `$` in Q8) and mislabeled `Ans: E` as missing because `correct_answer` only allowed `A–D`.
-- **Fixes:** Added `raw_answer` to `Item`, strengthened the prompt to preserve broken `$`/braces and empty options, and updated `qa.py` to validate `raw_answer` against `options` and flag blank/omitted option labels.
-- **Final result:** **8 of 8** planted errors caught (`7 errors, 1 warning`).
+To test generalization, I ran PagePilot on a new chapter it had never seen
+(Laws of Motion, `data/raw/newton_laws_raw.txt`) with 8 deliberately planted errors:
+unbalanced braces, missing figure, answer not in options, duplicate question number,
+missing solution, blank option, unmatched `$`, and missing answer.
 
-## Limitations & Next Steps
-- **Current limitations:** Single-chapter processing; inline math remains `$...$` in XML rather than native InDesign equation objects; figures are referenced by filename without auto-anchoring.
-- **LLM non-determinism:** Because LLM output is non-deterministic and may still occasionally repair raw defects, adding a deterministic pre-check directly on the raw `.txt` before LLM tagging is the next step.
-- **Next steps:**
-  1. **SVG equation placement:** Pre-render unique `$...$` expressions to SVGs and anchor them inline during XML import.
-  2. **MathType / plugin integration:** Convert LaTeX to MathML/MathType objects for native InDesign typesetting.
-  3. **Batch multi-chapter processing:** Iterate over entire book directories with consolidated QA dashboards.
+**First run: 6 of 8 caught.** Two errors (the blank option and the unmatched `$`) were
+silently repaired by the LLM before QA saw them, and an answer of "E" was reported as
+"missing answer" instead of "not in options".
+
+**Changes:** added a `raw_answer` field that stores the answer exactly as written,
+tightened the tagging prompt ("copy faithfully, never repair"), and extended the QA
+rules for empty options and `$` counts in stems, options and solutions.
+
+**Final result: 8 of 8 caught.** The Kinematics sample still reports its original 5 issues.
+
+## Limitations
+- LLM output is non-deterministic, so "never repair" instructions reduce silent fixes
+  but cannot guarantee them. A deterministic pre-check on the raw text (counting `$`
+  and braces before the LLM runs) is the next step.
+- Equations in the InDesign PDF are styled readable text, not typeset math.
+- The 50-minute manual-formatting time is an estimate, not a measurement.
+
+## Next Steps
+1. **SVG equation placement:** Pre-render unique `$...$` expressions to SVGs and anchor them inline during XML import.
+2. **MathType / plugin integration:** Convert LaTeX to MathML/MathType objects for native InDesign typesetting.
+3. **Batch multi-chapter processing:** Iterate over entire book directories with consolidated QA dashboards.
 
 ## Resume Bullets
 - Built **PagePilot**, an end-to-end Python + Gemini (`google-genai`) pipeline that converts unstructured JEE Physics manuscripts into Pydantic-validated JSON, InDesign-ready XML, and a KaTeX HTML preview.
