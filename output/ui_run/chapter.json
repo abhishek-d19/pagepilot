@@ -1,0 +1,214 @@
+{
+  "title": "Laws of Motion",
+  "subject": "JEE Physics",
+  "items": [
+    {
+      "item_id": "theory_1",
+      "type": "theory",
+      "number": null,
+      "topic": "Newton's Second Law and Friction",
+      "difficulty": null,
+      "stem": "The net force on a body is $F = ma$, where $m$ is the mass and $a$ the acceleration.\nMomentum $p = mv$, and $F = \\frac{dp}{dt}$. Impulse $J = F \\times t = \\text{change in } p$ (units: N.s)\nLimiting friction: $f_{\\text{max}} = \\mu N$ ($\\mu =$ coefficient of friction)\nNote: friction acts opposite to the direction of (impending) motion.",
+      "options": null,
+      "correct_answer": null,
+      "raw_answer": null,
+      "solution": null,
+      "figures": []
+    },
+    {
+      "item_id": "q_1",
+      "type": "question",
+      "number": 1,
+      "topic": "Newton's Second Law and Friction",
+      "difficulty": null,
+      "stem": "A $5\\text{ kg}$ block is pulled on a smooth horizontal surface by a horizontal force of $20\\text{ N}$. Find the acceleration of the block.",
+      "options": {
+        "A": "$2\\text{ m/s}^2$",
+        "B": "$4\\text{ m/s}^2$",
+        "C": "$5\\text{ m/s}^2$",
+        "D": "$10\\text{ m/s}^2$"
+      },
+      "correct_answer": "B",
+      "raw_answer": "b",
+      "solution": "$a = \\frac{F}{m} = \\frac{20}{5} = 4\\text{ m/s}^2$",
+      "figures": []
+    },
+    {
+      "item_id": "q_2",
+      "type": "question",
+      "number": 2,
+      "topic": "Newton's Second Law and Friction",
+      "difficulty": null,
+      "stem": "A $2\\text{ kg}$ body changes its velocity from $3\\text{ m/s}$ to $9\\text{ m/s}$ in $3\\text{ s}$ under a constant force. What is the magnitude of the force?",
+      "options": {
+        "A": "$2\\text{ N}$",
+        "B": "$4\\text{ N}$",
+        "C": "$6\\text{ N}$",
+        "D": "$12\\text{ N}$"
+      },
+      "correct_answer": "B",
+      "raw_answer": "(B)",
+      "solution": "$a = \\frac{v - u}{t} = \\frac{9-3}{3} = 2\\text{ m/s}^2$, so $F = ma = 2 \\times 2 = 4\\text{ N}$.",
+      "figures": []
+    },
+    {
+      "item_id": "q_3",
+      "type": "question",
+      "number": 3,
+      "topic": "Newton's Second Law and Friction",
+      "difficulty": null,
+      "stem": "A block of mass $10\\text{ kg}$ rests on a rough horizontal floor with $\\mu = 0.4$. Take $g = 10\\text{ m/s}^2$. What minimum horizontal force is needed to start the block moving?",
+      "options": {
+        "A": "$20\\text{ N}$",
+        "B": "$40\\text{ N}$",
+        "C": "$60\\text{ N}$",
+        "D": "$100\\text{ N}$"
+      },
+      "correct_answer": "B",
+      "raw_answer": "B",
+      "solution": "$f_{max} = \\mu m g = 0.4 \\times 10 \\times 10 = 40\\text{ N$ , so the block just starts moving at 40 N.",
+      "figures": []
+    },
+    {
+      "item_id": "q_4",
+      "type": "question",
+      "number": 4,
+      "topic": "Newton's Second Law and Friction",
+      "difficulty": null,
+      "stem": "The force-time graph of a body is shown in fig_force.png. The force rises uniformly from $0$ to $10\\text{ N}$ in $4\\text{ s}$. Find the impulse delivered in this time.",
+      "options": {
+        "A": "$10\\text{ N.s}$",
+        "B": "$20\\text{ N.s}$",
+        "C": "$40\\text{ N.s}$",
+        "D": "$80\\text{ N.s}$"
+      },
+      "correct_answer": "B",
+      "raw_answer": "B",
+      "solution": "Impulse = area under F-t graph = $\\frac{1}{2} \\times 4 \\times 10 = 20\\text{ N.s}$",
+      "figures": [
+        "fig_force.png"
+      ]
+    },
+    {
+      "item_id": "q_5a",
+      "type": "question",
+      "number": 5,
+      "topic": "Newton's Second Law and Friction",
+      "difficulty": null,
+      "stem": "A $0.5\\text{ kg}$ ball moving at $10\\text{ m/s}$ is brought to rest by a wall in $0.1\\text{ s}$. What is the average force exerted by the wall on the ball?",
+      "options": {
+        "A": "$5\\text{ N}$",
+        "B": "$25\\text{ N}$",
+        "C": "$50\\text{ N}$",
+        "D": "$100\\text{ N}$"
+      },
+      "correct_answer": null,
+      "raw_answer": "E",
+      "solution": "change in momentum = $0.5 \\times 10 = 5\\text{ N.s}$ ; $F = \\frac{5}{0.1} = 50\\text{ N}$",
+      "figures": []
+    },
+    {
+      "item_id": "theory_2",
+      "type": "theory",
+      "number": null,
+      "topic": "Apparent weight in a lift",
+      "difficulty": null,
+      "stem": "For a lift accelerating upward with acceleration $a$, the tension / normal reaction is $N = m(g + a)$.\nIf the lift accelerates downward, $N = m(g - a)$. At constant velocity, $N = mg$.",
+      "options": null,
+      "correct_answer": null,
+      "raw_answer": null,
+      "solution": null,
+      "figures": []
+    },
+    {
+      "item_id": "q_5b",
+      "type": "question",
+      "number": 5,
+      "topic": "Apparent weight in a lift",
+      "difficulty": null,
+      "stem": "Two blocks of masses $2\\text{ kg}$ and $3\\text{ kg}$ are connected by a light string passing over a smooth light pulley (Atwood machine). Take $g = 10\\text{ m/s}^2$. Find the acceleration of the blocks.",
+      "options": {
+        "A": "$1\\text{ m/s}^2$",
+        "B": "$2\\text{ m/s}^2$",
+        "C": "$4\\text{ m/s}^2$",
+        "D": "$5\\text{ m/s}^2$"
+      },
+      "correct_answer": "B",
+      "raw_answer": "b",
+      "solution": "$a = \\frac{(m_2 - m_1)g}{m_1 + m_2} = \\frac{(3-2) \\times 10}{5} = 2\\text{ m/s}^2$",
+      "figures": []
+    },
+    {
+      "item_id": "q_6",
+      "type": "question",
+      "number": 6,
+      "topic": "Apparent weight in a lift",
+      "difficulty": null,
+      "stem": "A lift of mass $500\\text{ kg}$ accelerates upward at $2\\text{ m/s}^2$. What is the tension in the cable? ($g = 10\\text{ m/s}^2$)",
+      "options": {
+        "A": "$4000\\text{ N}$",
+        "B": "$5000\\text{ N}$",
+        "C": "$6000\\text{ N}$",
+        "D": "$7000\\text{ N}$"
+      },
+      "correct_answer": "C",
+      "raw_answer": "c",
+      "solution": null,
+      "figures": []
+    },
+    {
+      "item_id": "q_7",
+      "type": "question",
+      "number": 7,
+      "topic": "Apparent weight in a lift",
+      "difficulty": null,
+      "stem": "A $60\\text{ kg}$ person stands on a weighing scale in a lift that moves downward with a constant velocity of $2\\text{ m/s}$. What does the scale read? ($g = 10\\text{ m/s}^2$)",
+      "options": {
+        "A": "$0\\text{ N}$",
+        "B": "$300\\text{ N}$",
+        "C": "",
+        "D": "$600\\text{ N}$"
+      },
+      "correct_answer": "D",
+      "raw_answer": "d",
+      "solution": "constant velocity means $a = 0$, so $N = mg = 60 \\times 10 = 600\\text{ N}$.",
+      "figures": []
+    },
+    {
+      "item_id": "q_8",
+      "type": "question",
+      "number": 8,
+      "topic": "Apparent weight in a lift",
+      "difficulty": null,
+      "stem": "The momentum of a particle varies with time as $p = 4t^2 kg m/s (t in seconds). What is the force on the particle at t = 2 s?",
+      "options": {
+        "A": "$8\\text{ N}$",
+        "B": "$16\\text{ N}$",
+        "C": "$32\\text{ N}$",
+        "D": "$64\\text{ N}$"
+      },
+      "correct_answer": "B",
+      "raw_answer": "b",
+      "solution": "$F = \\frac{dp}{dt} = 8t = 8 \\times 2 = 16\\text{ N}$",
+      "figures": []
+    },
+    {
+      "item_id": "q_9",
+      "type": "question",
+      "number": 9,
+      "topic": "Apparent weight in a lift",
+      "difficulty": null,
+      "stem": "A $1200\\text{ kg}$ car moving at $20\\text{ m/s}$ is brought to rest by brakes. The coefficient of friction between the tyres and the road is $0.5$. Find the stopping distance. ($g = 10\\text{ m/s}^2$)",
+      "options": {
+        "A": "$20\\text{ m}$",
+        "B": "$40\\text{ m}$",
+        "C": "$60\\text{ m}$",
+        "D": "$80\\text{ m}$"
+      },
+      "correct_answer": null,
+      "raw_answer": null,
+      "solution": "$a = \\mu g = 0.5 \\times 10 = 5\\text{ m/s}^2$ ; $s = \\frac{v^2}{2a} = \\frac{400}{10} = 40\\text{ m}$",
+      "figures": []
+    }
+  ]
+}

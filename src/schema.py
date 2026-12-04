@@ -25,6 +25,10 @@ class Item(BaseModel):
     correct_answer: Optional[Literal["A", "B", "C", "D"]] = Field(
         default=None, description="Correct option letter A-D, or null if missing"
     )
+    raw_answer: Optional[str] = Field(
+        default=None,
+        description="Answer exactly as written in the manuscript (e.g. 'E', 'B'), or null if missing",
+    )
     solution: Optional[str] = Field(
         default=None, description="Step-by-step solution with $...$ math, or null"
     )

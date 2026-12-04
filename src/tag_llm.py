@@ -14,14 +14,14 @@ SYSTEM_PROMPT = """You are a precise academic content parser for JEE Physics man
 Convert the raw manuscript into structured JSON matching the Chapter schema.
 
 Rules:
-1. Extract every theory block (type="theory", number=null, difficulty=null, options=null, correct_answer=null, solution=null) and every question (type="question").
+1. Extract every theory block (type="theory", number=null, difficulty=null, options=null, correct_answer=null, raw_answer=null, solution=null) and every question (type="question").
 2. Use clean sequential item_id values like "theory_1", "q_1", "q_2", etc. (if two questions share a number, still give them unique item_ids like "q_5a" and "q_5b" or "q_5" and "q_6").
-3. Normalize option keys to uppercase "A", "B", "C", "D" — but ONLY include options that actually exist in the text.
-4. Normalize math expressions into inline LaTeX wrapped in $...$ (e.g., convert "½at²" to "$\\frac{1}{2}at^2$", "v^2 = u^2 + 2as" to "$v^2 = u^2 + 2as$", "20√3" to "$20\\sqrt{3}$").
-5. Extract any referenced image filenames (like "fig_q2.png") into the `figures` list.
-6. CRITICAL — FAITHFUL STRUCTURING ONLY:
-   - Do NOT fix broken LaTeX (e.g., unbalanced braces like \\frac{u^2{2g} must stay broken).
-   - Do NOT fill in missing solutions, missing options, or missing answers (leave them null / omitted).
+3. Normalize option keys to uppercase "A", "B", "C", "D" — include every option label that appears in the text, even if its text is blank (keep the label with an empty string "").
+4. For questions, set `raw_answer` to the answer letter/value verbatim as written in the manuscript (e.g. "E" for "Ans: E", "B" for "Ans: (b)", or null if missing). Keep `correct_answer` as A-D or null.
+5. Normalize plain-text/unicode math into inline LaTeX wrapped in $...$ (e.g., convert "½at²" to "$\\frac{1}{2}at^2$", "v^2 = u^2 + 2as" to "$v^2 = u^2 + 2as$", "20√3" to "$20\\sqrt{3}$").
+6. Extract any referenced image filenames (like "fig_q2.png") into the `figures` list.
+7. CRITICAL — FAITHFUL STRUCTURING ONLY:
+   - Copy text faithfully. Do NOT close unmatched $ or braces, do NOT drop empty options (keep the label with an empty string), do NOT invent missing answers or solutions.
    - Do NOT renumber duplicate question numbers; keep the exact number written in the manuscript.
    - Do NOT remove or alter references to missing figure files.
 """

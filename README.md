@@ -22,6 +22,13 @@ python run.py --use-cache     # offline/demo mode — no API key needed
 python run.py                 # live Gemini call + full pipeline
 ```
 
+## Run the Web App
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+Opens in your browser at http://localhost:8501.
+
 ## Planted Errors & QA Results
 | # | Planted Error in `chapter_raw.txt` | What QA Caught (`reports/qa_report.md`) |
 |---|---|---|
@@ -36,8 +43,24 @@ python run.py                 # live Gemini call + full pipeline
 - **Issues caught:** 5 (4 errors, 1 warning)
 - **Elapsed time:** `< 0.05s` in `--use-cache` mode; ~57s in live Gemini mode (`gemini-3.5-flash`). See `reports/benchmark.md`.
 
+## Testing on Unseen Data
+Tested on a new 12-item chapter ([`data/raw/newton_laws_raw.txt`](data/raw/newton_laws_raw.txt), tagged output [`data/tagged/newton_laws.json`](data/tagged/newton_laws.json)) with **8 planted errors**:
+1. Unbalanced braces in Q3 solution (`\text{ N$`)
+2. Missing figure `fig_force.png` in Q4
+3. Invalid answer `Ans: E` in Q5a
+4. Duplicate question number `5` (`5)` and `Q5a`)
+5. Missing solution in Q6
+6. Blank option `(c)` in Q7
+7. Unmatched `$` in Q8 stem
+8. Missing answer in Q9
+
+- **First run:** Missed 2 errors (LLM silently dropped blank option `(c)` in Q7 and closed the unmatched `$` in Q8) and mislabeled `Ans: E` as missing because `correct_answer` only allowed `A–D`.
+- **Fixes:** Added `raw_answer` to `Item`, strengthened the prompt to preserve broken `$`/braces and empty options, and updated `qa.py` to validate `raw_answer` against `options` and flag blank/omitted option labels.
+- **Final result:** **8 of 8** planted errors caught (`7 errors, 1 warning`).
+
 ## Limitations & Next Steps
 - **Current limitations:** Single-chapter processing; inline math remains `$...$` in XML rather than native InDesign equation objects; figures are referenced by filename without auto-anchoring.
+- **LLM non-determinism:** Because LLM output is non-deterministic and may still occasionally repair raw defects, adding a deterministic pre-check directly on the raw `.txt` before LLM tagging is the next step.
 - **Next steps:**
   1. **SVG equation placement:** Pre-render unique `$...$` expressions to SVGs and anchor them inline during XML import.
   2. **MathType / plugin integration:** Convert LaTeX to MathML/MathType objects for native InDesign typesetting.

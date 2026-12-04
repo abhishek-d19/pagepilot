@@ -1,0 +1,104 @@
+CHAPTER 2 : LAWS OF MOTION (JEE PHYSICS)
+
+
+Theory - Newton's Second Law and Friction
+
+The net force on a body is  F = ma , where m is the mass and a the acceleration.
+Momentum p = mv , and  F = dp/dt .  Impulse  J = F x t = change in p (units: N.s)
+Limiting friction:  f_max = \mu N   (mu = coefficient of friction)
+Note: friction acts opposite to the direction of (impending) motion.
+
+
+Q1.  A 5 kg block is pulled on a smooth horizontal surface by a horizontal force of 20 N. Find the acceleration of the block.
+(a) 2 m/s^2
+(b) 4 m/s^2
+(c) 5 m/s^2
+(d) 10 m/s^2
+Ans: b
+Sol: a = F/m = 20/5 = 4 m/s^2
+
+
+2)   A 2 kg body changes its velocity from 3 m/s to 9 m/s in 3 s under a constant force.  What is the magnitude of the force?
+A.  2 N
+B.  4 N
+C.  6 N
+D.  12 N
+
+Correct answer: (B)
+Solution:  a = (v - u)/t = (9-3)/3 = 2 m/s^2 ,  so F = ma = 2 x 2 = 4 N.
+
+
+Question 3:  A block of mass 10 kg rests on a rough horizontal floor with  \mu = 0.4 . Take g = 10 m/s^2. What minimum horizontal force is needed to start the block moving?
+a) 20 N
+b) 40 N
+c) 60 N
+d) 100 N
+Answer: B
+Solution: $f_{max} = \mu m g = 0.4 \times 10 \times 10 = 40\text{ N$ , so the block just starts moving at 40 N.
+
+
+Q.4   The force-time graph of a body is shown in fig_force.png. The force rises uniformly from 0 to 10 N in 4 s. Find the impulse delivered in this time.
+(A) 10 N.s
+(B) 20 N.s
+(C) 40 N.s
+(D) 80 N.s
+Ans - B
+Sol:  Impulse = area under F-t graph = 1/2 x 4 x 10 = 20 N.s
+
+
+5.  A 0.5 kg ball moving at 10 m/s is brought to rest by a wall in 0.1 s. What is the average force exerted by the wall on the ball?
+(a) 5 N
+(b) 25 N
+(c) 50 N
+(d) 100 N
+Ans: E
+Sol: change in momentum = 0.5 x 10 = 5 N.s ;  F = 5 / 0.1 = 50 N
+
+
+Theory - Apparent weight in a lift
+
+For a lift accelerating upward with acceleration a, the tension / normal reaction is  N = m(g + a) .
+If the lift accelerates downward, N = m(g - a).  At constant velocity, N = mg.
+
+
+5)  Two blocks of masses 2 kg and 3 kg are connected by a light string passing over a smooth light pulley (Atwood machine). Take g = 10 m/s^2. Find the acceleration of the blocks.
+(a) 1 m/s^2
+(b) 2 m/s^2
+(c) 4 m/s^2
+(d) 5 m/s^2
+Ans: b
+Sol: a = (m2 - m1)g/(m1 + m2) = (3-2) x 10 / 5 = 2 m/s^2
+
+
+Q6   A lift of mass 500 kg accelerates upward at 2 m/s^2. What is the tension in the cable? (g = 10 m/s^2)
+(a) 4000 N
+(b) 5000 N
+(c) 6000 N
+(d) 7000 N
+Ans: c
+
+
+Q7.  A 60 kg person stands on a weighing scale in a lift that moves downward with a constant velocity of 2 m/s. What does the scale read? (g = 10 m/s^2)
+(a) 0 N
+(b) 300 N
+(c)
+(d) 600 N
+Ans: d
+Sol: constant velocity means a = 0, so N = mg = 60 x 10 = 600 N.
+
+
+Q8.  The momentum of a particle varies with time as $p = 4t^2 kg m/s (t in seconds). What is the force on the particle at t = 2 s?
+(a) 8 N
+(b) 16 N
+(c) 32 N
+(d) 64 N
+Ans: b
+Sol: F = dp/dt = 8t = 8 x 2 = 16 N
+
+
+Q9.  A 1200 kg car moving at 20 m/s is brought to rest by brakes. The coefficient of friction between the tyres and the road is 0.5. Find the stopping distance. (g = 10 m/s^2)
+(a) 20 m
+(b) 40 m
+(c) 60 m
+(d) 80 m
+Sol: a = mu g = 0.5 x 10 = 5 m/s^2 ;  s = v^2 / 2a = 400 / 10 = 40 m

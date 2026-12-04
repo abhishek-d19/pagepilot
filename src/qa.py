@@ -125,7 +125,7 @@ def run_qa(
                         )
                     expected_num = item.number + 1
 
-            # 4. Options & empty option text
+            # 4. Options & empty/missing option text
             if not item.options:
                 issues.append(QAIssue("ERROR", item.item_id, "Question has no options."))
             else:
@@ -137,17 +137,34 @@ def run_qa(
                     else:
                         issues.extend(_check_latex_text(val, f"option {key}", item.item_id))
 
-            # 5. Missing correct_answer or answer not in options
-            if not item.correct_answer:
+                # Also flag if an intermediate option label (e.g. C when D is present) has no text
+                present = sorted(item.options.keys())
+                if present:
+                    max_idx = ["A", "B", "C", "D"].index(present[-1]) if present[-1] in ["A", "B", "C", "D"] else -1
+                    for expected_lbl in ["A", "B", "C", "D"][: max_idx + 1]:
+                        if expected_lbl not in item.options:
+                            issues.append(
+                                QAIssue("ERROR", item.item_id, f"Option {expected_lbl} has no text.")
+                            )
+
+            # 5. Missing answer or raw_answer / correct_answer not in options
+            ans_to_check = (
+                item.raw_answer.strip().upper()
+                if item.raw_answer and item.raw_answer.strip()
+                else item.correct_answer
+            )
+            if ans_to_check:
+                ans_to_check = re.sub(r"^\(([A-Z])\)$", r"\1", ans_to_check)
+            if not ans_to_check:
                 issues.append(
                     QAIssue("ERROR", item.item_id, "Question is missing correct_answer.")
                 )
-            elif not item.options or item.correct_answer not in item.options:
+            elif not item.options or ans_to_check not in item.options:
                 issues.append(
                     QAIssue(
                         "ERROR",
                         item.item_id,
-                        f"correct_answer '{item.correct_answer}' is not in options {list((item.options or {}).keys())}.",
+                        f"correct_answer '{ans_to_check}' is not in options {list((item.options or {}).keys())}.",
                     )
                 )
 
