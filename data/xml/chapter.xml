@@ -1,0 +1,99 @@
+<?xml version='1.0' encoding='utf-8'?>
+<chapter title="CHAPTER 1: KINEMATICS (JEE PHYSICS)" subject="Physics">
+  <theory id="theory_1" topic="Uniformly Accelerated Motion">
+    <stem>When a particle moves along a straight line with constant acceleration $a$, its velocity $v$ and displacement $s$ after time $t$ (starting with initial velocity $u$) are governed by:
+  $v = u + at$
+  $s = ut + \frac{1}{2}at^2$
+  $v^2 = u^2 + 2as$
+
+Note: Displacement in the nth second is given by $s_n = u + \frac{a}{2} \times (2n - 1)$.</stem>
+  </theory>
+  <question id="q_1" topic="1D Motion" difficulty="easy">
+    <number>1</number>
+    <stem>A cyclist starts from rest and accelerates uniformly at $2\text{ m/s}^2$ for $5\text{ seconds}$. What is the distance covered by the cyclist in this time?</stem>
+    <option label="A">15 m</option>
+    <option label="B">25 m</option>
+    <option label="C">50 m</option>
+    <option label="D">10 m</option>
+    <answer>B</answer>
+    <solution>Using $s = ut + \frac{1}{2}at^2$, with $u = 0$, $a = 2\text{ m/s}^2$, $t = 5\text{ s}$:
+$s = 0 + 0.5 \times 2 \times 5^2 = 25\text{ m}$.</solution>
+  </question>
+  <question id="q_2" topic="Graphs" difficulty="medium">
+    <number>2</number>
+    <stem>The velocity-time graph of a particle moving in a straight line is shown in fig_q2.png. Find the total displacement of the particle from $t = 0$ to $t = 6\text{ s}$.</stem>
+    <option label="A">12 m</option>
+    <option label="B">18 m</option>
+    <option label="C">24 m</option>
+    <option label="D">30 m</option>
+    <answer>B</answer>
+    <solution>Area under the v-t graph gives displacement. From $t = 0$ to $4\text{ s}$ it forms a rectangle of height $3\text{ m/s}$ (area = $12\text{ m}$), and from $t = 4$ to $6\text{ s}$ a triangle of base $2\text{ s}$ and height $6\text{ m/s}$ (area = $6\text{ m}$). Total = $18\text{ m}$.</solution>
+    <figure>fig_q2.png</figure>
+  </question>
+  <question id="q_3" topic="1D Motion" difficulty="medium">
+    <number>3</number>
+    <stem>A ball is thrown vertically upwards with speed $u$. The maximum height $H$ reached by the ball is given by $H = \frac{u^2}{2g}$. If the initial speed is doubled, by what factor does the maximum height increase?</stem>
+    <option label="A">2</option>
+    <option label="B">4</option>
+    <option label="C">8</option>
+    <option label="D">16</option>
+    <answer>B</answer>
+    <solution>Since $H = \frac{u^2{2g}$ (proportional to $u^2$), doubling $u$ increases $H$ by a factor of $2^2 = 4$.</solution>
+  </question>
+  <theory id="theory_2" topic="Projectile Motion">
+    <stem>For a projectile launched with speed $u$ at an angle $\theta$ with the horizontal (neglecting air resistance):
+  Time of flight: $T = \frac{2u \sin(\theta)}{g}$
+  Horizontal range: $R = \frac{u^2 \sin(2\theta)}{g}$
+  Equation of trajectory: $y = x \tan(\theta) - \frac{g x^2}{2 u^2 \cos^2(\theta)}$</stem>
+  </theory>
+  <question id="q_4" topic="Projectile Motion" difficulty="hard">
+    <number>4</number>
+    <stem>A stone is projected from a cliff of height $45\text{ m}$ with a horizontal velocity of $20\text{ m/s}$ as shown in fig_q4.png. Taking $g = 10\text{ m/s}^2$, find the horizontal distance from the base of the cliff where the stone lands.</stem>
+    <option label="A">40 m</option>
+    <option label="B">60 m</option>
+    <option label="C">80 m</option>
+    <option label="D">30 m</option>
+    <answer>B</answer>
+    <solution>Time to fall $45\text{ m}$ vertically is $t = \sqrt{\frac{2h}{g}} = \sqrt{\frac{90}{10}} = 3\text{ s}$. Horizontal distance = $20 \times 3 = 60\text{ m}$.</solution>
+    <figure>fig_q4.png</figure>
+  </question>
+  <question id="q_5a" topic="Relative Velocity" difficulty="easy">
+    <number>5</number>
+    <stem>Two trains A and B of lengths $100\text{ m}$ each move on parallel tracks in opposite directions with speeds $15\text{ m/s}$ and $25\text{ m/s}$ respectively. How long do they take to cross each other completely?</stem>
+    <option label="A">4 s</option>
+    <option label="B">5 s</option>
+    <option label="C">8 s</option>
+    <option label="D">10 s</option>
+    <answer>B</answer>
+    <solution>Relative speed $v_{\text{rel}} = 15 + 25 = 40\text{ m/s}$. Total distance = $100 + 100 = 200\text{ m}$. Time = $\frac{200}{40} = 5\text{ s}$.</solution>
+  </question>
+  <question id="q_5b" topic="Projectile Motion" difficulty="medium">
+    <number>5</number>
+    <stem>A projectile is fired at an angle of $30^\circ$ with the horizontal with speed $40\text{ m/s}$. Take $g = 10\text{ m/s}^2$. What is its speed at the highest point of its trajectory?</stem>
+    <option label="A">20 m/s</option>
+    <option label="B">$20\sqrt{3}\text{ m/s}$</option>
+    <option label="C">40 m/s</option>
+    <option label="D">0 m/s</option>
+    <answer>B</answer>
+  </question>
+  <question id="q_6" topic="Vectors &amp; Motion" difficulty="hard">
+    <number>6</number>
+    <stem>Refer to fig_q6.png. A boat capable of moving at $5\text{ m/s}$ in still water wants to cross a $200\text{ m}$ wide river flowing at $3\text{ m/s}$ along the shortest possible path. What time does it take to cross?</stem>
+    <option label="A">40 s</option>
+    <option label="B">50 s</option>
+    <option label="C">66.7 s</option>
+    <answer>D</answer>
+    <solution>For the shortest path (perpendicular to the bank), the resultant velocity across the river is $v_{\text{perp}} = \sqrt{5^2 - 3^2} = 4\text{ m/s}$. Time = $\frac{200}{4} = 50\text{ s}$.</solution>
+    <figure>fig_q6.png</figure>
+  </question>
+  <question id="q_7" topic="1D Motion" difficulty="easy">
+    <number>7</number>
+    <stem>A car accelerates from $10\text{ m/s}$ to $30\text{ m/s}$ while covering a distance of $100\text{ m}$. What is its uniform acceleration?</stem>
+    <option label="A">2 m/s²</option>
+    <option label="B">4 m/s²</option>
+    <option label="C">6 m/s²</option>
+    <option label="D">8 m/s²</option>
+    <answer>B</answer>
+    <solution>Using $v^2 = u^2 + 2as$, we get $30^2 = 10^2 + 2a(100)$, so $800 = 200a$, hence $a = 4\text{ m/s}^2$.</solution>
+  </question>
+</chapter>

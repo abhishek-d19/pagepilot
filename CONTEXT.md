@@ -1,0 +1,49 @@
+# PagePilot — Project Context
+
+## Goal
+Small working prototype for the PhysicsWallah "AI Content & InDesign Automation Intern" application.
+Takes a messy raw JEE Physics manuscript (`data/raw/chapter_raw.txt`) and:
+1. Uses Gemini (`google-genai`) to structure & tag it into JSON validated by Pydantic.
+2. Runs automated QA checks and writes `reports/qa_report.md`.
+3. Exports InDesign-ready XML (`data/xml/chapter.xml`).
+4. Generates a self-contained HTML preview (`output/preview.html`) with KaTeX math rendering and QA badges.
+5. (Optional) Renders equations to SVG via Node + `mathjax-full` (skipped to avoid extra dependencies).
+
+To resume in a new chat: `"read CONTEXT.md and continue"`.
+
+## Folder Structure
+```
+data/
+  raw/chapter_raw.txt
+  assets/                       (placeholder PNG figures)
+  tagged/chapter.json           (cached LLM output)
+  xml/chapter.xml
+reports/qa_report.md
+output/preview.html
+src/
+  schema.py
+  tag_llm.py
+  qa.py
+  to_xml.py
+  preview.py
+run.py
+requirements.txt
+.env.example
+.gitignore
+README.md
+CONTEXT.md
+```
+
+## Task Checklist
+- [x] 1. Setup (`venv`, `requirements.txt`, `.env.example`, `.gitignore`)
+- [x] 2. Synthetic sample manuscript (`data/raw/chapter_raw.txt`) + 2 placeholder PNGs in `data/assets/`
+- [x] 3. `src/schema.py` (Pydantic models)
+- [x] 4. `src/tag_llm.py` (Gemini structured output + retry + cache)
+- [x] 5. `src/qa.py` (QA rules + `reports/qa_report.md`)
+- [x] 6. `src/to_xml.py` (InDesign-ready XML)
+- [x] 7. `src/preview.py` (HTML preview with KaTeX & QA badges)
+- [ ] 8. (Optional) `src/render_math.js` (skipped)
+- [x] 9. `run.py` (one-command pipeline + `--use-cache` + timing)
+- [x] 10. `README.md` + end-to-end verification
+- [x] 11. Stretch: `indesign/pagepilot_import.jsx` + `indesign/README_INDESIGN.md`
+- [x] 12. Benchmark (`benchmark.py`, `reports/benchmark.md`), `docs/DEMO_SCRIPT.md`, `README.md` polish, and Git commit

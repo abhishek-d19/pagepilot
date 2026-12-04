@@ -1,0 +1,93 @@
+CHAPTER 1: KINEMATICS (JEE PHYSICS)
+
+
+--- THEORY BLOCK 1: Uniformly Accelerated Motion ---
+When a particle moves along a straight line with constant acceleration a, its velocity v and displacement s after time t (starting with initial velocity u) are governed by:
+  v = u + at
+  s = ut + ½at²
+  v^2 = u^2 + 2as
+
+Note: Displacement in the nth second is given by s_n = u + a/2 * (2n - 1).
+
+
+
+Q1. [Easy] [1D Motion] A cyclist starts from rest and accelerates uniformly at 2 m/s^2 for 5 seconds. What is the distance covered by the cyclist in this time?
+(a) 15 m
+(b) 25 m
+(c) 50 m
+(d) 10 m
+Ans: (b)
+Solution: Using s = ut + ½at², with u = 0, a = 2 m/s^2, t = 5 s:
+s = 0 + 0.5 * 2 * 5^2 = 25 m.
+
+
+2) [Medium] [Graphs] The velocity-time graph of a particle moving in a straight line is shown in fig_q2.png. Find the total displacement of the particle from t = 0 to t = 6 s.
+A. 12 m
+B. 18 m
+C. 24 m
+D. 30 m
+Correct Answer: B
+Sol: Area under the v-t graph gives displacement. From t=0 to 4s it forms a rectangle of height 3 m/s (area = 12 m), and from t=4 to 6s a triangle of base 2s and height 6 m/s (area = 6 m). Total = 18 m.
+
+
+
+Question 3: [Medium] [1D Motion] A ball is thrown vertically upwards with speed u. The maximum height H reached by the ball is given by H = \frac{u^2}{2g}. If the initial speed is doubled, by what factor does the maximum height increase?
+a) 2
+b) 4
+c) 8
+d) 16
+Answer: B
+Solution: Since $H = \frac{u^2{2g}$ (proportional to u^2), doubling u increases H by a factor of 2^2 = 4.
+
+
+
+--- THEORY BLOCK 2: Projectile Motion ---
+For a projectile launched with speed u at an angle \theta with the horizontal (neglecting air resistance):
+  Time of flight: T = 2u sin(\theta) / g
+  Horizontal range: R = u^2 sin(2\theta) / g
+  Equation of trajectory: y = x tan(\theta) - \frac{g x^2}{2 u^2 \cos^2(\theta)}
+
+
+
+Q4. [Hard] [Projectile Motion] A stone is projected from a cliff of height 45 m with a horizontal velocity of 20 m/s as shown in fig_q4.png. Taking g = 10 m/s², find the horizontal distance from the base of the cliff where the stone lands.
+(A) 40 m
+(B) 60 m
+(C) 80 m
+(D) 30 m
+Ans: B
+Solution: Time to fall 45 m vertically is t = sqrt(2h/g) = sqrt(90/10) = 3 s. Horizontal distance = 20 * 3 = 60 m.
+
+
+
+5) [Easy] [Relative Velocity] Two trains A and B of lengths 100 m each move on parallel tracks in opposite directions with speeds 15 m/s and 25 m/s respectively. How long do they take to cross each other completely?
+A. 4 s
+B. 5 s
+C. 8 s
+D. 10 s
+Answer: B
+Solution: Relative speed v_rel = 15 + 25 = 40 m/s. Total distance = 100 + 100 = 200 m. Time = 200 / 40 = 5 s.
+
+
+Q5. [Medium] [Projectile Motion] A projectile is fired at an angle of 30° with the horizontal with speed 40 m/s. Take g = 10 m/s^2. What is its speed at the highest point of its trajectory?
+(a) 20 m/s
+(b) 20√3 m/s
+(c) 40 m/s
+(d) 0 m/s
+Ans: b
+
+
+Question 6: [Hard] [Vectors & Motion] Refer to fig_q6.png. A boat capable of moving at 5 m/s in still water wants to cross a 200 m wide river flowing at 3 m/s along the shortest possible path. What time does it take to cross?
+(a) 40 s
+(b) 50 s
+(c) 66.7 s
+Answer: D
+Solution: For the shortest path (perpendicular to the bank), the resultant velocity across the river is v_perp = sqrt(5^2 - 3^2) = 4 m/s. Time = 200 / 4 = 50 s.
+
+
+7) [Easy] [1D Motion] A car accelerates from 10 m/s to 30 m/s while covering a distance of 100 m. What is its uniform acceleration?
+A. 2 m/s²
+B. 4 m/s²
+C. 6 m/s²
+D. 8 m/s²
+Correct Answer: B
+Solution: Using v^2 = u^2 + 2as, we get 30^2 = 10^2 + 2a(100), so 800 = 200a, hence a = 4 m/s^2.
