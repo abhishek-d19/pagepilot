@@ -54,3 +54,4 @@ CONTEXT.md
 - [x] 17. (Branch `v2-ml`) Optional near-duplicate detection (`src/duplicates.py`, `eval/dup_eval.py`, `eval/data/dup_pairs.json`, `qa.py` + `app.py` Possible duplicates table)
 - [x] 18. (Branch `v2-ml`) Evaluation honesty: strict vs canonical math, explicit error-preservation denominators, `mismatches.md`, `dup_threshold_sweep.md`, & misclassified test pairs
 - [x] 19. (Branch `v2-ml`) Added `options_exact_strict` vs `options_exact_canonical`, `spurious_structure` metric, and README false-positive risk note (live 3-run re-run hit 20/day free-tier quota on `newton_laws` run 2/3)
+- [x] 20. (Branch `v2-ml`) Quota-resilient `eval/evaluate.py`: incremental `eval/results/runs/`, `--fresh`, `--max-calls N`, graceful 429 handling, & README note

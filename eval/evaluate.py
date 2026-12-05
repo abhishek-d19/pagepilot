@@ -20,6 +20,7 @@ from src.tag_llm import tag_chapter  # noqa: E402
 
 GOLD_DIR = ROOT / "eval" / "gold"
 RESULTS_DIR = ROOT / "eval" / "results"
+RUNS_DIR = RESULTS_DIR / "runs"
 ASSETS_DIR = ROOT / "data" / "assets"
 
 
@@ -348,8 +349,9 @@ def render_report(results: dict) -> str:
 
     for ch_name, ch_data in results["chapters"].items():
         tag = " (UNVERIFIED)" if not ch_data["verified"] else ""
+        n_done = len(ch_data["runs"])
         lines.extend([
-            f"## {ch_name}{tag}",
+            f"## {ch_name}{tag} — {n_done} / {results['runs']} runs completed",
             "",
             "| Field / Metric | Mean | Min | Max |",
             "|----------------|------|-----|-----|",
@@ -432,10 +434,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Evaluate Gemini tagger against gold JSONs.")
     parser.add_argument("--runs", type=int, default=3, help="Number of live runs per chapter.")
     parser.add_argument("--use-saved", action="store_true", help="Re-render reports from eval_results.json.")
+    parser.add_argument("--fresh", action="store_true", help="Ignore saved run files in eval/results/runs/.")
+    parser.add_argument("--max-calls", type=int, default=None, help="Stop before exceeding N live API calls.")
     parser.add_argument("--allow-unverified", action="store_true", help="Allow preliminary evaluation on unverified gold templates.")
     args = parser.parse_args()
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    RUNS_DIR.mkdir(parents=True, exist_ok=True)
     results_json_path = RESULTS_DIR / "eval_results.json"
     report_md_path = RESULTS_DIR / "eval_report.md"
     mismatches_md_path = RESULTS_DIR / "mismatches.md"
@@ -480,17 +485,41 @@ def main() -> None:
     }
     all_mismatches: list[dict] = []
 
+    api_calls = 0
+    stop_early = False
+
     for gf, gold in loaded_gold:
+        if stop_early:
+            break
         ch_name = gf.stem.replace("_gold", "")
         raw_rel = gold.get("raw_path") or gold.get("source")
         raw_path = ROOT / raw_rel
         run_scores: list[dict[str, float]] = []
 
         for r in range(1, args.runs + 1):
-            print(f"[eval] {ch_name}: run {r}/{args.runs}...")
-            tmp_out = RESULTS_DIR / f"_tmp_{ch_name}_run{r}.json"
-            pred_chapter = tag_chapter(raw_path=raw_path, out_path=tmp_out, use_cache=False)
-            metrics, err_counts, sp_counts, mismatches = score_run(ch_name, r, gold, pred_chapter.model_dump())
+            run_file = RUNS_DIR / f"{ch_name}_run{r}.json"
+            if run_file.exists() and not args.fresh:
+                print(f"[eval] {ch_name}: reusing saved run {r}/{args.runs} ({run_file.name})")
+                pred_dict = json.loads(run_file.read_text(encoding="utf-8"))
+            else:
+                if args.max_calls is not None and api_calls >= args.max_calls:
+                    print(f"[eval] Reached --max-calls {args.max_calls} after {api_calls} API calls; stopping early.")
+                    stop_early = True
+                    break
+                print(f"[eval] {ch_name}: live run {r}/{args.runs}...")
+                try:
+                    pred_chapter = tag_chapter(raw_path=raw_path, out_path=run_file, use_cache=False)
+                    pred_dict = pred_chapter.model_dump()
+                    api_calls += 1
+                except Exception as exc:
+                    msg = str(exc)
+                    if "429" in msg or "RESOURCE_EXHAUSTED" in msg:
+                        print(f"[eval] Quota hit after {api_calls} completed runs; re-run later to resume.")
+                        stop_early = True
+                        break
+                    raise
+
+            metrics, err_counts, sp_counts, mismatches = score_run(ch_name, r, gold, pred_dict)
             run_scores.append(metrics)
             all_mismatches.extend(mismatches)
             for et in ERROR_TYPES:
@@ -499,13 +528,17 @@ def main() -> None:
             for k in agg_spurious:
                 agg_spurious[k]["count"] += sp_counts[k]["count"]
                 agg_spurious[k]["total"] += sp_counts[k]["total"]
-            tmp_out.unlink(missing_ok=True)
 
-        chapters_out[ch_name] = {
-            "verified": bool(gold.get("verified", False)),
-            "runs": run_scores,
-            "summary": _agg(run_scores),
-        }
+        if run_scores:
+            chapters_out[ch_name] = {
+                "verified": bool(gold.get("verified", False)),
+                "runs": run_scores,
+                "summary": _agg(run_scores),
+            }
+
+    if not chapters_out:
+        print("[eval] No completed runs to report.")
+        sys.exit(0)
 
     metric_names = list(next(iter(chapters_out.values()))["summary"].keys())
     overall_means = {m: statistics.mean(ch["summary"][m]["mean"] for ch in chapters_out.values()) for m in metric_names}
