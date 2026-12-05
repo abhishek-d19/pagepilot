@@ -1,7 +1,9 @@
-"""Unit tests for answer normalisation and format inference in src/qa.py."""
+"""Unit tests for answer normalisation, format inference, and LaTeX/option QA rules in src/qa.py."""
 
-from src.qa import infer_answer_format, normalise_answer
-from src.schema import Item
+from pathlib import Path
+
+from src.qa import _check_latex_text, infer_answer_format, normalise_answer, run_qa
+from src.schema import Chapter, Item
 
 OPTS_4 = {"A": "1", "B": "2", "C": "3", "D": "4"}
 OPTS_3 = {"A": "1", "B": "2", "C": "3"}
@@ -46,3 +48,42 @@ def test_infer_answer_format():
     assert infer_answer_format(int_item) == "integer"
     assert infer_answer_format(multi_item) == "multi"
     assert infer_answer_format(single_item) == "single"
+
+
+def test_currency_dollar_not_flagged_but_math_dollar_is():
+    assert _check_latex_text("$0.10", "option A", "q_1") == []
+    assert _check_latex_text("Runs for $3\\text{ hours}$ and costs $0.10", "stem", "q_1") == []
+    err_letter = _check_latex_text("$p = 4t^2", "stem", "q_8")
+    assert len(err_letter) == 1 and err_letter[0].severity == "ERROR"
+    err_cmd = _check_latex_text("$\\frac{1}{2}", "stem", "q_8")
+    assert len(err_cmd) == 1 and err_cmd[0].severity == "ERROR"
+
+
+def test_latex_whitelist_and_left_right():
+    assert _check_latex_text("$\\frac{1}{2}\\sqrt{3}\\theta$", "stem", "q_1") == []
+    warn = _check_latex_text("$\\boguscmd{x}$", "stem", "q_1")
+    assert len(warn) == 1 and warn[0].severity == "WARNING"
+    lr_err = _check_latex_text("$\\left( x + 1 )$", "stem", "q_1")
+    assert len(lr_err) == 1 and lr_err[0].severity == "ERROR"
+
+
+def test_duplicate_option_text_warning(tmp_path: Path):
+    ch = Chapter(
+        title="Test",
+        subject="Physics",
+        items=[
+            Item(
+                item_id="q_1",
+                type="question",
+                number=1,
+                topic="T",
+                stem="Find x",
+                options={"A": "$2\\text{ m}$", "B": "2 m", "C": "4 m", "D": "6 m"},
+                correct_answer="A",
+                solution="x = 2 m",
+            )
+        ],
+    )
+    issues = run_qa(ch, assets_dir=Path("data/assets"), report_path=tmp_path / "qa.md")
+    dup_warns = [i for i in issues if i.severity == "WARNING" and "Duplicate option text" in i.message]
+    assert len(dup_warns) == 1

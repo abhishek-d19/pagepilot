@@ -11,6 +11,26 @@ from src.schema import Chapter, Item
 _NUM_MAP = {"1": "A", "2": "B", "3": "C", "4": "D"}
 _NUMERIC_RE = re.compile(r"^[+-]?\d+(?:\.\d+)?$")
 
+_LATEX_WHITELIST = {
+    "text", "mathrm", "mathbf", "mathit", "textbf", "frac", "dfrac", "tfrac",
+    "sqrt", "sin", "cos", "tan", "cot", "sec", "csc", "arcsin", "arccos", "arctan",
+    "log", "ln", "exp", "lim", "sum", "int", "infty",
+    "alpha", "beta", "gamma", "delta", "epsilon", "theta", "lambda", "mu", "nu",
+    "pi", "rho", "sigma", "tau", "phi", "omega", "Delta", "Sigma", "Omega", "Theta", "Phi",
+    "times", "cdot", "div", "pm", "mp", "approx", "neq", "leq", "le", "geq", "ge",
+    "equiv", "propto", "to", "rightarrow", "leftarrow", "Rightarrow",
+    "circ", "degree", "perp", "parallel", "vec", "hat", "bar", "overline", "underline",
+    "left", "right", "begin", "end", "quad", "qquad", "max", "min", "net", "rel", "avg", "eff",
+}
+
+
+def _canon_option_text(text: str) -> str:
+    """Canonicalise option text for duplicate-option comparison."""
+    s = text.replace("$", "")
+    s = re.sub(r"\\text\{([^{}]*)\}", r"\1", s)
+    s = re.sub(r"\s+", " ", s).strip().lower()
+    return s
+
 
 def _clean_single_token(token: str, num_options: int) -> str:
     """Strip wrappers like (), '.', 'Option', 'Ans' and map 1..len(options) -> A..D."""
@@ -70,17 +90,23 @@ class QAIssue:
 
 
 def _check_latex_text(text: str, field_name: str, item_id: str) -> list[QAIssue]:
-    """Check for unbalanced $, unbalanced {}, and basic LaTeX syntax errors."""
+    """Check for unbalanced $, unbalanced {}, \\left/\\right, and unknown LaTeX commands."""
     issues: list[QAIssue] = []
 
-    # Check unescaped $ count (must be even)
-    unescaped_dollars = len(re.findall(r"(?<!\\)\$", text))
-    if unescaped_dollars % 2 != 0:
-        issues.append(
-            QAIssue("ERROR", item_id, f"Unbalanced '$' delimiter in {field_name}.")
-        )
+    # Check unescaped $ count; treat a trailing/lone $ immediately followed by a digit as currency
+    dollar_positions = [m.start() for m in re.finditer(r"(?<!\\)\$", text)]
+    if len(dollar_positions) % 2 != 0:
+        last_pos = dollar_positions[-1]
+        is_currency = (last_pos + 1 < len(text)) and text[last_pos + 1].isdigit()
+        if is_currency:
+            # Strip that trailing currency $ before extracting paired $...$ math blocks
+            text = text[:last_pos] + text[last_pos + 1 :]
+        else:
+            issues.append(
+                QAIssue("ERROR", item_id, f"Unbalanced '$' delimiter in {field_name}.")
+            )
 
-    # Check balanced curly braces inside $...$ blocks (and overall)
+    # Check balanced curly braces, \left/\right, and LaTeX command whitelist inside $...$ blocks
     for idx, expr in enumerate(re.findall(r"(?<!\\)\$(.+?)(?<!\\)\$", text, flags=re.DOTALL), 1):
         if not expr.strip():
             issues.append(
@@ -104,6 +130,29 @@ def _check_latex_text(text: str, field_name: str, item_id: str) -> list[QAIssue]
                     f"Unbalanced braces '{{}}' in LaTeX ({field_name}): ${expr}$",
                 )
             )
+
+        # Unbalanced \left / \right
+        n_left = len(re.findall(r"\\left\b", expr))
+        n_right = len(re.findall(r"\\right\b", expr))
+        if n_left != n_right:
+            issues.append(
+                QAIssue(
+                    "ERROR",
+                    item_id,
+                    f"Unbalanced \\left/\\right in LaTeX ({field_name}): ${expr}$",
+                )
+            )
+
+        # Unknown LaTeX commands (WARNING)
+        for cmd in re.findall(r"\\([A-Za-z]+)", expr):
+            if cmd not in _LATEX_WHITELIST:
+                issues.append(
+                    QAIssue(
+                        "WARNING",
+                        item_id,
+                        f"Unknown LaTeX command '\\{cmd}' in {field_name}: ${expr}$",
+                    )
+                )
 
         # Basic LaTeX parse sanity: \frac should be followed by '{'
         if re.search(r"\\frac(?![\s{])", expr):
@@ -191,6 +240,23 @@ def run_qa(
                         )
                     else:
                         issues.extend(_check_latex_text(val, f"option {key}", item.item_id))
+
+                # Flag duplicate option texts within one question (after canonicalisation)
+                canon_groups: dict[str, list[str]] = {}
+                for key in sorted(item.options.keys()):
+                    val = item.options[key]
+                    if val and val.strip():
+                        cval = _canon_option_text(val)
+                        canon_groups.setdefault(cval, []).append(key)
+                for cval, keys in canon_groups.items():
+                    if len(keys) > 1:
+                        issues.append(
+                            QAIssue(
+                                "WARNING",
+                                item.item_id,
+                                f"Duplicate option text for options {keys}: '{cval}'.",
+                            )
+                        )
 
                 # Also flag if an intermediate option label (e.g. C when D is present) has no text
                 present = sorted(item.options.keys())
