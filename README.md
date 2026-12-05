@@ -76,6 +76,7 @@ rules for empty options and `$` counts in stems, options and solutions.
 - **LLM Evaluation Harness (`eval/evaluate.py`):** Runs the Gemini tagger `N` times against gold JSONs (`eval/gold/`), reporting per-field accuracy/similarity (mean, min/max across runs) and `silent_repair_rate` (`0.0%` across 3 runs on both chapters, preliminary unverified templates).
 - **Near-Duplicate Detection (`src/duplicates.py`):** Optional `sentence-transformers` (`all-MiniLM-L6-v2`) check paired with numeric/unit extraction to separate true duplicates from `"same-wording-different-numbers"` templates (`96.6%` test F1 vs `78.9%` cosine-only on `eval/data/dup_pairs.json`). Core `run.py` and `app.py` work without it if uninstalled.
 - **ML Limitations:** `dup_pairs.json` is a small synthetic dataset (60 pairs: 30 dev, 30 test) and the similarity threshold (`0.50`) was tuned on dev only; gold templates in `eval/gold/` require manual verification before final reporting.
+- **Observed false-positive risk:** On 1 of 3 Kinematics runs, the LLM added a spurious `"D": ""` key to 3-option `q_6` (`Answer: D`). When that happens, QA still flags the item as an `ERROR`, but the message shifts from `"correct_answer 'D' is not in options ['A', 'B', 'C']"` to `"Empty text for option D."`.
 
 ## Resume Bullets
 - Built **PagePilot**, an end-to-end Python + Gemini (`google-genai`) pipeline that converts unstructured JEE Physics manuscripts into Pydantic-validated JSON, InDesign-ready XML, and a KaTeX HTML preview.

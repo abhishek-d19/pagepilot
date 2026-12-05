@@ -194,10 +194,18 @@ def score_run(ch_name: str, run_idx: int, gold: dict, pred: dict) -> tuple[dict[
     sol_ex_s, sol_ex_c = 0, 0
 
     q_total = 0
-    opt_exact = 0
+    opt_exact_s = 0
+    opt_exact_c = 0
     ca_hits = 0
     ra_hits = 0
     mismatches: list[dict] = []
+
+    spurious = {
+        "option_label": {"count": 0, "total": 0},
+        "answer": {"count": 0, "total": 0},
+        "solution": {"count": 0, "total": 0},
+        "figure": {"count": 0, "total": 0},
+    }
 
     for g, p in pairs:
         gid = g.get("item_id", "?")
@@ -218,6 +226,11 @@ def score_run(ch_name: str, run_idx: int, gold: dict, pred: dict) -> tuple[dict[
 
         g_figs = sorted(g.get("figures") or [])
         p_figs = sorted((p or {}).get("figures") or [])
+        spurious["figure"]["total"] += 1
+        extra_figs = sorted(set(p_figs) - set(g_figs))
+        if extra_figs:
+            spurious["figure"]["count"] += 1
+            mismatches.append({"chapter": ch_name, "run": run_idx, "item_id": gid, "field": "spurious_figure", "gold": str(g_figs), "pred": str(extra_figs)})
         if p is not None and g_figs == p_figs:
             fig_hits += 1
         else:
@@ -225,13 +238,36 @@ def score_run(ch_name: str, run_idx: int, gold: dict, pred: dict) -> tuple[dict[
 
         if g.get("type") == "question":
             q_total += 1
-            # Strict option labels + count + strict normalized text
-            g_opts = {k: _strict_text(v) for k, v in (g.get("options") or {}).items()}
-            p_opts = {k: _strict_text(v) for k, v in ((p or {}).get("options") or {}).items()}
-            if g_opts == p_opts:
-                opt_exact += 1
+            # Option labels & count strictly compared; text compared STRICT and CANONICAL
+            g_opts_s = {k: _strict_text(v) for k, v in (g.get("options") or {}).items()}
+            p_opts_s = {k: _strict_text(v) for k, v in ((p or {}).get("options") or {}).items()}
+            g_opts_c = {k: canonicalise_math(v) for k, v in (g.get("options") or {}).items()}
+            p_opts_c = {k: canonicalise_math(v) for k, v in ((p or {}).get("options") or {}).items()}
+
+            spurious["option_label"]["total"] += 1
+            extra_labels = sorted(set(p_opts_s.keys()) - set(g_opts_s.keys()))
+            if extra_labels:
+                spurious["option_label"]["count"] += 1
+                mismatches.append({
+                    "chapter": ch_name,
+                    "run": run_idx,
+                    "item_id": gid,
+                    "field": "spurious_option_label",
+                    "gold": str(sorted(g_opts_s.keys())),
+                    "pred": json.dumps({k: p_opts_s[k] for k in extra_labels}),
+                })
+
+            if g_opts_s == p_opts_s:
+                opt_exact_s += 1
+            if g_opts_c == p_opts_c:
+                opt_exact_c += 1
             else:
-                mismatches.append({"chapter": ch_name, "run": run_idx, "item_id": gid, "field": "options", "gold": json.dumps(g_opts), "pred": json.dumps(p_opts)})
+                mismatches.append({"chapter": ch_name, "run": run_idx, "item_id": gid, "field": "options", "gold": json.dumps(g_opts_s), "pred": json.dumps(p_opts_s)})
+
+            spurious["answer"]["total"] += 1
+            if not g.get("raw_answer") and not g.get("correct_answer") and p is not None and (p.get("raw_answer") or p.get("correct_answer")):
+                spurious["answer"]["count"] += 1
+                mismatches.append({"chapter": ch_name, "run": run_idx, "item_id": gid, "field": "spurious_answer", "gold": "null", "pred": f"raw={p.get('raw_answer')}, ca={p.get('correct_answer')}"})
 
             if p is not None and p.get("correct_answer") == g.get("correct_answer"):
                 ca_hits += 1
@@ -244,6 +280,10 @@ def score_run(ch_name: str, run_idx: int, gold: dict, pred: dict) -> tuple[dict[
                 mismatches.append({"chapter": ch_name, "run": run_idx, "item_id": gid, "field": "raw_answer", "gold": g.get("raw_answer"), "pred": p.get("raw_answer") if p else None})
 
             p_sol = p.get("solution") if p else None
+            spurious["solution"]["total"] += 1
+            if not g.get("solution") and p_sol:
+                spurious["solution"]["count"] += 1
+                mismatches.append({"chapter": ch_name, "run": run_idx, "item_id": gid, "field": "spurious_solution", "gold": "null", "pred": p_sol})
             sol_sim_s.append(_sim(g.get("solution"), p_sol, _strict_text))
             sol_sim_c.append(_sim(g.get("solution"), p_sol, canonicalise_math))
             if p is not None and _strict_text(g.get("solution")) == _strict_text(p_sol):
@@ -258,6 +298,9 @@ def score_run(ch_name: str, run_idx: int, gold: dict, pred: dict) -> tuple[dict[
     tot_pres = sum(v["preserved"] for v in err_counts.values())
     silent_repair_rate = ((tot_err - tot_pres) / tot_err) if tot_err else 0.0
 
+    tot_sp = sum(v["count"] for v in spurious.values())
+    tot_sp_n = sum(v["total"] for v in spurious.values())
+
     n = max(len(g_items), 1)
     qn = max(q_total, 1)
     metrics = {
@@ -267,7 +310,8 @@ def score_run(ch_name: str, run_idx: int, gold: dict, pred: dict) -> tuple[dict[
         "stem_similarity_canonical": statistics.mean(stem_sim_c),
         "stem_exact_strict": stem_ex_s / n,
         "stem_exact_canonical": stem_ex_c / n,
-        "options_exact_match": opt_exact / qn,
+        "options_exact_strict": opt_exact_s / qn,
+        "options_exact_canonical": opt_exact_c / qn,
         "correct_answer_accuracy": ca_hits / qn,
         "raw_answer_accuracy": ra_hits / qn,
         "solution_similarity_strict": statistics.mean(sol_sim_s) if sol_sim_s else 0.0,
@@ -276,8 +320,9 @@ def score_run(ch_name: str, run_idx: int, gold: dict, pred: dict) -> tuple[dict[
         "solution_exact_canonical": sol_ex_c / qn,
         "figures_match": fig_hits / n,
         "silent_repair_rate": silent_repair_rate,
+        "spurious_structure_rate": (tot_sp / tot_sp_n) if tot_sp_n else 0.0,
     }
-    return metrics, err_counts, mismatches
+    return metrics, err_counts, spurious, mismatches
 
 
 def _agg(run_scores: list[dict[str, float]]) -> dict[str, dict[str, float]]:
@@ -331,6 +376,28 @@ def render_report(results: dict) -> str:
     overall_rate = f"{(tot_n - tot_p) / tot_n:.1%}" if tot_n else "0.0%"
     lines.append(f"| **Total** | **preserved {tot_p} of {tot_n} error-run pairs** | **{overall_rate}** |")
     lines.append("")
+
+    # Spurious structure denominators
+    lines.extend([
+        "## Spurious Structure (LLM Invented Absent Fields)",
+        "",
+        "| Field | Spurious Cases / Total Item-Run Pairs | Rate |",
+        "|---|---|---|",
+    ])
+    sp_tot_c, sp_tot_n = 0, 0
+    for fld, d in results.get("spurious_structure", {}).items():
+        c_cnt, n_cnt = d["count"], d["total"]
+        sp_tot_c += c_cnt
+        sp_tot_n += n_cnt
+        rate = f"{c_cnt / n_cnt:.1%}" if n_cnt else "N/A"
+        lines.append(f"| `{fld}` | {c_cnt} of {n_cnt} item-run pairs | {rate} |")
+    sp_overall = f"{sp_tot_c / sp_tot_n:.1%}" if sp_tot_n else "0.0%"
+    lines.append(f"| **Total** | **{sp_tot_c} of {sp_tot_n} item-run pairs** | **{sp_overall}** |")
+    lines.extend([
+        "",
+        "> **QA note:** A spurious empty option (e.g. `\"D\": \"\"` on a 3-option question whose `Answer: D`) changes the QA message from `correct_answer 'D' is not in options ['A', 'B', 'C']` to `Empty text for option D.`",
+        "",
+    ])
 
     lines.extend([
         "## Overall Mean Across Chapters",
@@ -407,6 +474,10 @@ def main() -> None:
 
     chapters_out: dict[str, dict] = {}
     agg_errors = {et: {"preserved": 0, "total": 0} for et in ERROR_TYPES}
+    agg_spurious = {
+        k: {"count": 0, "total": 0}
+        for k in ("option_label", "answer", "solution", "figure")
+    }
     all_mismatches: list[dict] = []
 
     for gf, gold in loaded_gold:
@@ -419,12 +490,15 @@ def main() -> None:
             print(f"[eval] {ch_name}: run {r}/{args.runs}...")
             tmp_out = RESULTS_DIR / f"_tmp_{ch_name}_run{r}.json"
             pred_chapter = tag_chapter(raw_path=raw_path, out_path=tmp_out, use_cache=False)
-            metrics, err_counts, mismatches = score_run(ch_name, r, gold, pred_chapter.model_dump())
+            metrics, err_counts, sp_counts, mismatches = score_run(ch_name, r, gold, pred_chapter.model_dump())
             run_scores.append(metrics)
             all_mismatches.extend(mismatches)
             for et in ERROR_TYPES:
                 agg_errors[et]["preserved"] += err_counts[et]["preserved"]
                 agg_errors[et]["total"] += err_counts[et]["total"]
+            for k in agg_spurious:
+                agg_spurious[k]["count"] += sp_counts[k]["count"]
+                agg_spurious[k]["total"] += sp_counts[k]["total"]
             tmp_out.unlink(missing_ok=True)
 
         chapters_out[ch_name] = {
@@ -442,6 +516,7 @@ def main() -> None:
         "has_unverified": bool(unverified),
         "chapters": chapters_out,
         "error_preservation": agg_errors,
+        "spurious_structure": agg_spurious,
         "overall_field_means": overall_means,
     }
     results_json_path.write_text(json.dumps(results, indent=2), encoding="utf-8")
