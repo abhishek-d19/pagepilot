@@ -141,7 +141,7 @@ def parse_manuscript(raw_path: Path, subject: str = "JEE Physics") -> dict:
     flush()
     return {
         "verified": False,
-        "source": str(raw_path),
+        "raw_path": str(raw_path),
         "title": title,
         "subject": subject,
         "items": items,

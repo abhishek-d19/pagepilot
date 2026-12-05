@@ -27,5 +27,16 @@
       "FN": 1,
       "TN": 15
     }
-  }
+  },
+  "misclassified_test_pairs": [
+    {
+      "id": "para_1",
+      "category": "paraphrase",
+      "label": 1,
+      "pred": 0,
+      "similarity": 0.6622250080108643,
+      "text_a": "Starting from rest, a rider speeds up at a steady 2 m/s^2 for 5 seconds. How far does the rider travel?",
+      "text_b": "A cyclist begins at 0 m/s and maintains uniform acceleration of 2 m/s^2 over 5 s. Compute total displacement."
+    }
+  ]
 }

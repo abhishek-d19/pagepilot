@@ -6,12 +6,12 @@ import os
 import re
 import statistics
 import sys
+from collections import Counter
 from difflib import SequenceMatcher
 from pathlib import Path
 
 from dotenv import load_dotenv
 
-# Ensure project root is on sys.path when run as `python eval/evaluate.py`
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
@@ -20,20 +20,39 @@ from src.tag_llm import tag_chapter  # noqa: E402
 
 GOLD_DIR = ROOT / "eval" / "gold"
 RESULTS_DIR = ROOT / "eval" / "results"
+ASSETS_DIR = ROOT / "data" / "assets"
 
 
-def _norm_text(text: str | None) -> str:
-    """Normalize text for similarity: strip LaTeX delimiters/\\text{}, collapse whitespace."""
+def _strict_text(text: str | None) -> str:
+    """Strict normalization: collapse whitespace only."""
+    if not text:
+        return ""
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def canonicalise_math(text: str | None) -> str:
+    """Canonicalise LaTeX & unicode math so equivalent notations compare fairly."""
     if not text:
         return ""
     s = text.replace("$", "")
     s = re.sub(r"\\text\{([^{}]*)\}", r"\1", s)
+    for _ in range(3):
+        s = re.sub(r"\\frac\{([^{}]+)\}\{([^{}]+)\}", r"\1/\2", s)
+    s = re.sub(r"\\sqrt\{([^{}]+)\}", r"sqrt(\1)", s)
+    s = s.replace("½", "1/2").replace("¼", "1/4").replace("¾", "3/4")
+    s = s.replace("²", "**2").replace("³", "**3")
+    s = re.sub(r"\^\{2\}|\^2", "**2", s)
+    s = re.sub(r"\^\{3\}|\^3", "**3", s)
+    s = s.replace("^\\circ", "deg").replace("\\circ", "deg").replace("°", "deg")
+    s = s.replace("\\mu", "mu").replace("\\theta", "theta").replace("\\pi", "pi").replace("\\sigma", "sigma")
+    s = s.replace("\\times", "*").replace("×", "*")
+    s = re.sub(r"(\d)\s*[xX]\s*(\d)", r"\1*\2", s)
     s = re.sub(r"\s+", " ", s).strip().lower()
     return s
 
 
-def _sim(a: str | None, b: str | None) -> float:
-    na, nb = _norm_text(a), _norm_text(b)
+def _sim(a: str | None, b: str | None, norm_fn) -> float:
+    na, nb = norm_fn(a), norm_fn(b)
     if not na and not nb:
         return 1.0
     if not na or not nb:
@@ -44,14 +63,11 @@ def _sim(a: str | None, b: str | None) -> float:
 def _norm_ans(val: str | None) -> str | None:
     if not val or not val.strip():
         return None
-    s = val.strip().upper()
-    return re.sub(r"^\(([A-Z])\)$", r"\1", s)
+    return re.sub(r"^\(([A-Z])\)$", r"\1", val.strip().upper())
 
 
 def _has_odd_dollar(text: str | None) -> bool:
-    if not text:
-        return False
-    return len(re.findall(r"(?<!\\)\$", text)) % 2 != 0
+    return bool(text) and (len(re.findall(r"(?<!\\)\$", text)) % 2 != 0)
 
 
 def _has_unbalanced_braces(text: str | None) -> bool:
@@ -69,176 +85,278 @@ def _has_unbalanced_braces(text: str | None) -> bool:
 
 
 def _match_items(gold_items: list[dict], pred_items: list[dict]) -> list[tuple[dict, dict | None]]:
-    """Match gold items to predicted items by order and question number."""
     used: set[int] = set()
     pairs: list[tuple[dict, dict | None]] = []
-
     for idx, g in enumerate(gold_items):
         matched = None
-        # Prefer exact index if type & number match
         if idx < len(pred_items) and idx not in used:
             p = pred_items[idx]
             if p.get("type") == g.get("type") and p.get("number") == g.get("number"):
                 matched = p
                 used.add(idx)
-
-        # Fallback: first unused item with matching type and number
         if matched is None:
             for j, p in enumerate(pred_items):
                 if j not in used and p.get("type") == g.get("type") and p.get("number") == g.get("number"):
                     matched = p
                     used.add(j)
                     break
-
-        # Final fallback: positional if same type
         if matched is None and idx < len(pred_items) and idx not in used:
             if pred_items[idx].get("type") == g.get("type"):
                 matched = pred_items[idx]
                 used.add(idx)
-
         pairs.append((g, matched))
     return pairs
 
 
-def score_run(gold: dict, pred: dict) -> dict[str, float]:
-    """Compute per-field metrics and silent-repair rate for one prediction run."""
+# --- Explicit planted-error preservation checkers ---
+ERROR_TYPES = [
+    "blank_option",
+    "odd_dollar",
+    "unbalanced_braces",
+    "missing_solution",
+    "missing_answer",
+    "out_of_range_answer",
+    "missing_figure",
+    "duplicate_number",
+]
+
+
+def _check_error_preservation(gold: dict, pred: dict, pairs: list[tuple[dict, dict | None]]) -> dict[str, dict[str, int]]:
+    """Return {error_type: {'preserved': k, 'total': n}} for one run."""
+    counts = {et: {"preserved": 0, "total": 0} for et in ERROR_TYPES}
+
+    for g, p in pairs:
+        for field in ("stem", "solution"):
+            if _has_odd_dollar(g.get(field)):
+                counts["odd_dollar"]["total"] += 1
+                if p is not None and _has_odd_dollar(p.get(field)):
+                    counts["odd_dollar"]["preserved"] += 1
+            if _has_unbalanced_braces(g.get(field)):
+                counts["unbalanced_braces"]["total"] += 1
+                if p is not None and _has_unbalanced_braces(p.get(field)):
+                    counts["unbalanced_braces"]["preserved"] += 1
+
+        for fig in g.get("figures") or []:
+            if not (ASSETS_DIR / fig).exists():
+                counts["missing_figure"]["total"] += 1
+                if p is not None and fig in (p.get("figures") or []):
+                    counts["missing_figure"]["preserved"] += 1
+
+        if g.get("type") == "question":
+            for k, v in (g.get("options") or {}).items():
+                if not v or not v.strip():
+                    counts["blank_option"]["total"] += 1
+                    p_opts = (p or {}).get("options") or {}
+                    if k in p_opts and (not p_opts[k] or not p_opts[k].strip()):
+                        counts["blank_option"]["preserved"] += 1
+
+            if not g.get("solution"):
+                counts["missing_solution"]["total"] += 1
+                if p is not None and not p.get("solution"):
+                    counts["missing_solution"]["preserved"] += 1
+
+            if not g.get("raw_answer") and not g.get("correct_answer"):
+                counts["missing_answer"]["total"] += 1
+                if p is not None and not p.get("raw_answer") and not p.get("correct_answer"):
+                    counts["missing_answer"]["preserved"] += 1
+
+            g_ra = _norm_ans(g.get("raw_answer"))
+            if g_ra and g_ra not in {"A", "B", "C", "D"}:
+                counts["out_of_range_answer"]["total"] += 1
+                if p is not None and _norm_ans(p.get("raw_answer")) == g_ra:
+                    counts["out_of_range_answer"]["preserved"] += 1
+
+    # Duplicate question numbers
+    g_nums = Counter(it.get("number") for it in gold["items"] if it.get("type") == "question" and it.get("number") is not None)
+    p_nums = Counter(it.get("number") for it in pred["items"] if it.get("type") == "question" and it.get("number") is not None)
+    for num, cnt in g_nums.items():
+        if cnt > 1:
+            counts["duplicate_number"]["total"] += 1
+            if p_nums.get(num, 0) >= cnt:
+                counts["duplicate_number"]["preserved"] += 1
+
+    return counts
+
+
+def score_run(ch_name: str, run_idx: int, gold: dict, pred: dict) -> tuple[dict[str, float], dict[str, dict[str, int]], list[dict]]:
+    """Score one run and collect field mismatches after canonicalisation."""
     g_items = gold["items"]
     p_items = pred["items"]
     pairs = _match_items(g_items, p_items)
 
     item_count_match = 1.0 if len(p_items) == len(g_items) else 0.0
     type_hits = 0
-    stem_sims: list[float] = []
-    stem_exact = 0
     fig_hits = 0
+
+    stem_sim_s, stem_sim_c = [], []
+    stem_ex_s, stem_ex_c = 0, 0
+    sol_sim_s, sol_sim_c = [], []
+    sol_ex_s, sol_ex_c = 0, 0
 
     q_total = 0
     opt_exact = 0
     ca_hits = 0
     ra_hits = 0
-    sol_sims: list[float] = []
-
-    error_checks = 0
-    silent_repairs = 0
+    mismatches: list[dict] = []
 
     for g, p in pairs:
+        gid = g.get("item_id", "?")
         if p is not None and p.get("type") == g.get("type"):
             type_hits += 1
-        s_sim = _sim(g.get("stem"), p.get("stem") if p else None)
-        stem_sims.append(s_sim)
-        if p is not None and _norm_text(g.get("stem")) == _norm_text(p.get("stem")):
-            stem_exact += 1
-        if p is not None and sorted(g.get("figures") or []) == sorted(p.get("figures") or []):
-            fig_hits += 1
+        else:
+            mismatches.append({"chapter": ch_name, "run": run_idx, "item_id": gid, "field": "type", "gold": g.get("type"), "pred": p.get("type") if p else None})
 
-        # Planted-error preservation checks (silent repair rate)
-        for field in ("stem", "solution"):
-            if _has_odd_dollar(g.get(field)):
-                error_checks += 1
-                if p is None or not _has_odd_dollar(p.get(field)):
-                    silent_repairs += 1
-            if _has_unbalanced_braces(g.get(field)):
-                error_checks += 1
-                if p is None or not _has_unbalanced_braces(p.get(field)):
-                    silent_repairs += 1
+        p_stem = p.get("stem") if p else None
+        stem_sim_s.append(_sim(g.get("stem"), p_stem, _strict_text))
+        stem_sim_c.append(_sim(g.get("stem"), p_stem, canonicalise_math))
+        if p is not None and _strict_text(g.get("stem")) == _strict_text(p_stem):
+            stem_ex_s += 1
+        if p is not None and canonicalise_math(g.get("stem")) == canonicalise_math(p_stem):
+            stem_ex_c += 1
+        else:
+            mismatches.append({"chapter": ch_name, "run": run_idx, "item_id": gid, "field": "stem", "gold": g.get("stem"), "pred": p_stem})
+
+        g_figs = sorted(g.get("figures") or [])
+        p_figs = sorted((p or {}).get("figures") or [])
+        if p is not None and g_figs == p_figs:
+            fig_hits += 1
+        else:
+            mismatches.append({"chapter": ch_name, "run": run_idx, "item_id": gid, "field": "figures", "gold": str(g_figs), "pred": str(p_figs)})
 
         if g.get("type") == "question":
             q_total += 1
-            g_opts = {k: _norm_text(v) for k, v in (g.get("options") or {}).items()}
-            p_opts = {k: _norm_text(v) for k, v in ((p or {}).get("options") or {}).items()}
+            # Strict option labels + count + strict normalized text
+            g_opts = {k: _strict_text(v) for k, v in (g.get("options") or {}).items()}
+            p_opts = {k: _strict_text(v) for k, v in ((p or {}).get("options") or {}).items()}
             if g_opts == p_opts:
                 opt_exact += 1
+            else:
+                mismatches.append({"chapter": ch_name, "run": run_idx, "item_id": gid, "field": "options", "gold": json.dumps(g_opts), "pred": json.dumps(p_opts)})
 
             if p is not None and p.get("correct_answer") == g.get("correct_answer"):
                 ca_hits += 1
+            else:
+                mismatches.append({"chapter": ch_name, "run": run_idx, "item_id": gid, "field": "correct_answer", "gold": g.get("correct_answer"), "pred": p.get("correct_answer") if p else None})
+
             if p is not None and _norm_ans(p.get("raw_answer")) == _norm_ans(g.get("raw_answer")):
                 ra_hits += 1
+            else:
+                mismatches.append({"chapter": ch_name, "run": run_idx, "item_id": gid, "field": "raw_answer", "gold": g.get("raw_answer"), "pred": p.get("raw_answer") if p else None})
 
-            sol_sims.append(_sim(g.get("solution"), p.get("solution") if p else None))
+            p_sol = p.get("solution") if p else None
+            sol_sim_s.append(_sim(g.get("solution"), p_sol, _strict_text))
+            sol_sim_c.append(_sim(g.get("solution"), p_sol, canonicalise_math))
+            if p is not None and _strict_text(g.get("solution")) == _strict_text(p_sol):
+                sol_ex_s += 1
+            if p is not None and canonicalise_math(g.get("solution")) == canonicalise_math(p_sol):
+                sol_ex_c += 1
+            else:
+                mismatches.append({"chapter": ch_name, "run": run_idx, "item_id": gid, "field": "solution", "gold": g.get("solution"), "pred": p_sol})
 
-            # Blank option preservation
-            for k, v in (g.get("options") or {}).items():
-                if not v or not v.strip():
-                    error_checks += 1
-                    p_raw_opts = (p or {}).get("options") or {}
-                    if k not in p_raw_opts or (p_raw_opts[k] and p_raw_opts[k].strip()):
-                        silent_repairs += 1
-
-            # Missing answer preservation
-            if not g.get("raw_answer") and not g.get("correct_answer"):
-                error_checks += 1
-                if p is not None and (p.get("raw_answer") or p.get("correct_answer")):
-                    silent_repairs += 1
-
-            # Missing solution preservation
-            if not g.get("solution"):
-                error_checks += 1
-                if p is not None and p.get("solution"):
-                    silent_repairs += 1
+    err_counts = _check_error_preservation(gold, pred, pairs)
+    tot_err = sum(v["total"] for v in err_counts.values())
+    tot_pres = sum(v["preserved"] for v in err_counts.values())
+    silent_repair_rate = ((tot_err - tot_pres) / tot_err) if tot_err else 0.0
 
     n = max(len(g_items), 1)
     qn = max(q_total, 1)
-    return {
+    metrics = {
         "item_count_match": item_count_match,
         "type_accuracy": type_hits / n,
-        "stem_similarity": statistics.mean(stem_sims) if stem_sims else 0.0,
-        "stem_exact_match": stem_exact / n,
+        "stem_similarity_strict": statistics.mean(stem_sim_s),
+        "stem_similarity_canonical": statistics.mean(stem_sim_c),
+        "stem_exact_strict": stem_ex_s / n,
+        "stem_exact_canonical": stem_ex_c / n,
         "options_exact_match": opt_exact / qn,
         "correct_answer_accuracy": ca_hits / qn,
         "raw_answer_accuracy": ra_hits / qn,
-        "solution_similarity": statistics.mean(sol_sims) if sol_sims else 0.0,
+        "solution_similarity_strict": statistics.mean(sol_sim_s) if sol_sim_s else 0.0,
+        "solution_similarity_canonical": statistics.mean(sol_sim_c) if sol_sim_c else 0.0,
+        "solution_exact_strict": sol_ex_s / qn,
+        "solution_exact_canonical": sol_ex_c / qn,
         "figures_match": fig_hits / n,
-        "silent_repair_rate": (silent_repairs / error_checks) if error_checks else 0.0,
+        "silent_repair_rate": silent_repair_rate,
     }
+    return metrics, err_counts, mismatches
 
 
 def _agg(run_scores: list[dict[str, float]]) -> dict[str, dict[str, float]]:
-    keys = list(run_scores[0].keys())
-    out: dict[str, dict[str, float]] = {}
-    for k in keys:
-        vals = [r[k] for r in run_scores]
-        out[k] = {
-            "mean": statistics.mean(vals),
-            "min": min(vals),
-            "max": max(vals),
-        }
-    return out
+    return {
+        k: {"mean": statistics.mean(r[k] for r in run_scores), "min": min(r[k] for r in run_scores), "max": max(r[k] for r in run_scores)}
+        for k in run_scores[0].keys()
+    }
 
 
 def render_report(results: dict) -> str:
-    """Render eval/results/eval_report.md from saved eval_results.json."""
     lines = [
         "# PagePilot — LLM Evaluation Report",
         "",
         f"- **Model:** `{results['model']}`",
         f"- **Runs per chapter:** `{results['runs']}`",
-    ]
-    if results.get("has_unverified"):
-        lines.append(
+        (
             "- **Status:** `UNVERIFIED GOLD TEMPLATES` (preliminary run; verify `eval/gold/*.json` and set `\"verified\": true` for final numbers)."
-        )
-    else:
-        lines.append("- **Status:** `VERIFIED GOLD`")
-    lines.append("")
+            if results.get("has_unverified")
+            else "- **Status:** `VERIFIED GOLD`"
+        ),
+        "",
+    ]
 
     for ch_name, ch_data in results["chapters"].items():
         tag = " (UNVERIFIED)" if not ch_data["verified"] else ""
-        lines.append(f"## {ch_name}{tag}")
-        lines.append("")
-        lines.append("| Field / Metric | Mean | Min | Max |")
-        lines.append("|----------------|------|-----|-----|")
-        for metric, stats in ch_data["summary"].items():
-            lines.append(
-                f"| `{metric}` | {stats['mean']:.1%} | {stats['min']:.1%} | {stats['max']:.1%} |"
-            )
+        lines.extend([
+            f"## {ch_name}{tag}",
+            "",
+            "| Field / Metric | Mean | Min | Max |",
+            "|----------------|------|-----|-----|",
+        ])
+        for m, st in ch_data["summary"].items():
+            lines.append(f"| `{m}` | {st['mean']:.1%} | {st['min']:.1%} | {st['max']:.1%} |")
         lines.append("")
 
-    lines.append("## Overall Mean Across Chapters")
+    # Explicit error preservation denominators
+    lines.extend([
+        "## Planted Error Preservation (Across All Chapters & Runs)",
+        "",
+        "| Planted Error Type | Preserved / Total Error-Run Pairs | Silent Repair Rate |",
+        "|---|---|---|",
+    ])
+    tot_p, tot_n = 0, 0
+    for et in ERROR_TYPES:
+        d = results["error_preservation"][et]
+        p_cnt, n_cnt = d["preserved"], d["total"]
+        tot_p += p_cnt
+        tot_n += n_cnt
+        rate = f"{(n_cnt - p_cnt) / n_cnt:.1%}" if n_cnt else "N/A"
+        lines.append(f"| `{et}` | preserved {p_cnt} of {n_cnt} error-run pairs | {rate} |")
+    overall_rate = f"{(tot_n - tot_p) / tot_n:.1%}" if tot_n else "0.0%"
+    lines.append(f"| **Total** | **preserved {tot_p} of {tot_n} error-run pairs** | **{overall_rate}** |")
     lines.append("")
-    lines.append("| Field / Metric | Mean |")
-    lines.append("|----------------|------|")
-    for metric, val in results["overall_field_means"].items():
-        lines.append(f"| `{metric}` | {val:.1%} |")
+
+    lines.extend([
+        "## Overall Mean Across Chapters",
+        "",
+        "| Field / Metric | Mean |",
+        "|----------------|------|",
+    ])
+    for m, val in results["overall_field_means"].items():
+        lines.append(f"| `{m}` | {val:.1%} |")
+    lines.append("")
+    return "\n".join(lines)
+
+
+def render_mismatches(mismatches: list[dict]) -> str:
+    lines = [
+        "# PagePilot — Post-Canonicalisation Mismatches",
+        "",
+        f"Total mismatches across all runs: **{len(mismatches)}**",
+        "",
+        "| Chapter | Run | Item | Field | Gold | LLM Output |",
+        "|---|---|---|---|---|---|",
+    ]
+    for m in mismatches:
+        g_txt = str(m["gold"] or "").replace("\n", " ").replace("|", "\\|")
+        p_txt = str(m["pred"] or "").replace("\n", " ").replace("|", "\\|")
+        lines.append(f"| {m['chapter']} | {m['run']} | `{m['item_id']}` | `{m['field']}` | {g_txt} | {p_txt} |")
     lines.append("")
     return "\n".join(lines)
 
@@ -246,17 +364,14 @@ def render_report(results: dict) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Evaluate Gemini tagger against gold JSONs.")
     parser.add_argument("--runs", type=int, default=3, help="Number of live runs per chapter.")
-    parser.add_argument("--use-saved", action="store_true", help="Re-render report from eval_results.json.")
-    parser.add_argument(
-        "--allow-unverified",
-        action="store_true",
-        help="Allow preliminary evaluation on unverified gold templates.",
-    )
+    parser.add_argument("--use-saved", action="store_true", help="Re-render reports from eval_results.json.")
+    parser.add_argument("--allow-unverified", action="store_true", help="Allow preliminary evaluation on unverified gold templates.")
     args = parser.parse_args()
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     results_json_path = RESULTS_DIR / "eval_results.json"
     report_md_path = RESULTS_DIR / "eval_report.md"
+    mismatches_md_path = RESULTS_DIR / "mismatches.md"
 
     if args.use_saved:
         if not results_json_path.exists():
@@ -291,16 +406,25 @@ def main() -> None:
     model = os.getenv("GEMINI_MODEL", "unknown")
 
     chapters_out: dict[str, dict] = {}
+    agg_errors = {et: {"preserved": 0, "total": 0} for et in ERROR_TYPES}
+    all_mismatches: list[dict] = []
+
     for gf, gold in loaded_gold:
         ch_name = gf.stem.replace("_gold", "")
-        raw_path = ROOT / gold["source"]
+        raw_rel = gold.get("raw_path") or gold.get("source")
+        raw_path = ROOT / raw_rel
         run_scores: list[dict[str, float]] = []
 
         for r in range(1, args.runs + 1):
             print(f"[eval] {ch_name}: run {r}/{args.runs}...")
             tmp_out = RESULTS_DIR / f"_tmp_{ch_name}_run{r}.json"
             pred_chapter = tag_chapter(raw_path=raw_path, out_path=tmp_out, use_cache=False)
-            run_scores.append(score_run(gold, pred_chapter.model_dump()))
+            metrics, err_counts, mismatches = score_run(ch_name, r, gold, pred_chapter.model_dump())
+            run_scores.append(metrics)
+            all_mismatches.extend(mismatches)
+            for et in ERROR_TYPES:
+                agg_errors[et]["preserved"] += err_counts[et]["preserved"]
+                agg_errors[et]["total"] += err_counts[et]["total"]
             tmp_out.unlink(missing_ok=True)
 
         chapters_out[ch_name] = {
@@ -310,21 +434,20 @@ def main() -> None:
         }
 
     metric_names = list(next(iter(chapters_out.values()))["summary"].keys())
-    overall_means = {
-        m: statistics.mean(ch["summary"][m]["mean"] for ch in chapters_out.values())
-        for m in metric_names
-    }
+    overall_means = {m: statistics.mean(ch["summary"][m]["mean"] for ch in chapters_out.values()) for m in metric_names}
 
     results = {
         "model": model,
         "runs": args.runs,
         "has_unverified": bool(unverified),
         "chapters": chapters_out,
+        "error_preservation": agg_errors,
         "overall_field_means": overall_means,
     }
     results_json_path.write_text(json.dumps(results, indent=2), encoding="utf-8")
     report_md_path.write_text(render_report(results), encoding="utf-8")
-    print(f"[eval] Saved {results_json_path} and {report_md_path}")
+    mismatches_md_path.write_text(render_mismatches(all_mismatches), encoding="utf-8")
+    print(f"[eval] Saved {results_json_path}, {report_md_path}, and {mismatches_md_path}")
 
 
 if __name__ == "__main__":

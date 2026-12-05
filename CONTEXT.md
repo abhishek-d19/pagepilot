@@ -52,3 +52,4 @@ CONTEXT.md
 - [x] 15. Unseen data hardening (`raw_answer`, blank options, odd `$`), `newton_laws` test assets, & README documentation
 - [x] 16. (Branch `v2-ml`) LLM evaluation harness (`eval/build_gold_templates.py`, `eval/evaluate.py`, `eval/gold/*.json`, `eval/results/*`, `app.py` Model evaluation tab)
 - [x] 17. (Branch `v2-ml`) Optional near-duplicate detection (`src/duplicates.py`, `eval/dup_eval.py`, `eval/data/dup_pairs.json`, `qa.py` + `app.py` Possible duplicates table)
+- [x] 18. (Branch `v2-ml`) Evaluation honesty: strict vs canonical math, explicit error-preservation denominators, `mismatches.md`, `dup_threshold_sweep.md`, & misclassified test pairs

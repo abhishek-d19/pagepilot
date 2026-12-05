@@ -14,6 +14,7 @@ from src.duplicates import MODEL_NAME, classify_pair, is_available  # noqa: E402
 DATA_PATH = ROOT / "eval" / "data" / "dup_pairs.json"
 RESULTS_JSON = ROOT / "eval" / "results" / "dup_eval_results.json"
 RESULTS_MD = ROOT / "eval" / "results" / "dup_eval_report.md"
+SWEEP_MD = ROOT / "eval" / "results" / "dup_threshold_sweep.md"
 
 
 def build_dataset() -> list[dict]:
@@ -357,6 +358,48 @@ def main() -> None:
     res_no_num = _metrics(test_true, pred_no_num)
     res_with_num = _metrics(test_true, pred_with_num)
 
+    # Threshold sweep 0.30 to 0.80 in 0.05 steps (dev & test, with numeric check)
+    sweep_lines = [
+        "# Near-Duplicate Threshold Sweep (0.30 – 0.80)",
+        "",
+        "| Threshold | Dev Precision | Dev Recall | Dev F1 | Test Precision | Test Recall | Test F1 |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for step in range(30, 85, 5):
+        th = step / 100.0
+        d_pred = [
+            1 if classify_pair(pairs[i]["text_a"], pairs[i]["text_b"], sims[i], th) == "duplicate" else 0
+            for i in dev_idx
+        ]
+        t_pred = [
+            1 if classify_pair(pairs[i]["text_a"], pairs[i]["text_b"], sims[i], th) == "duplicate" else 0
+            for i in test_idx
+        ]
+        dm = _metrics(dev_true, d_pred)
+        tm = _metrics(test_true, t_pred)
+        sweep_lines.append(
+            f"| {th:.2f} | {dm['precision']:.1%} | {dm['recall']:.1%} | {dm['f1']:.1%} | "
+            f"{tm['precision']:.1%} | {tm['recall']:.1%} | {tm['f1']:.1%} |"
+        )
+    sweep_lines.append("")
+    SWEEP_MD.write_text("\n".join(sweep_lines), encoding="utf-8")
+    print(SWEEP_MD.read_text(encoding="utf-8"))
+
+    # Collect misclassified test pairs (with numeric-aware check at chosen threshold)
+    misclassified = []
+    for idx_pos, pair_idx in enumerate(test_idx):
+        if pred_with_num[idx_pos] != test_true[idx_pos]:
+            p = pairs[pair_idx]
+            misclassified.append({
+                "id": p["id"],
+                "category": p["category"],
+                "label": p["label"],
+                "pred": pred_with_num[idx_pos],
+                "similarity": sims[pair_idx],
+                "text_a": p["text_a"],
+                "text_b": p["text_b"],
+            })
+
     summary = {
         "model": MODEL_NAME,
         "dataset_size": len(pairs),
@@ -367,6 +410,7 @@ def main() -> None:
         "dev_best_f1": best_dev_f1,
         "test_without_numeric_check": res_no_num,
         "test_with_numeric_check": res_with_num,
+        "misclassified_test_pairs": misclassified,
     }
     RESULTS_JSON.write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
@@ -391,6 +435,16 @@ def main() -> None:
             f"| {name} | {r['precision']:.1%} | {r['recall']:.1%} | {r['f1']:.1%} | "
             f"{cm['TP']} / {cm['FP']} / {cm['FN']} / {cm['TN']} |"
         )
+    md.extend(["", "## Misclassified Test Pairs (Cosine + Numeric Check)", ""])
+    if not misclassified:
+        md.append("None.")
+    else:
+        for mc in misclassified:
+            md.append(
+                f"- **`{mc['id']}`** (`{mc['category']}`, gold={mc['label']}, pred={mc['pred']}, sim={mc['similarity']:.3f}):\n"
+                f"  - A: {mc['text_a']}\n"
+                f"  - B: {mc['text_b']}"
+            )
     md.append("")
     RESULTS_MD.write_text("\n".join(md), encoding="utf-8")
     print(RESULTS_MD.read_text(encoding="utf-8"))

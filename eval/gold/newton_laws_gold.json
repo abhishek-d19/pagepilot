@@ -1,6 +1,6 @@
 {
   "verified": false,
-  "source": "data/raw/newton_laws_raw.txt",
+  "raw_path": "data/raw/newton_laws_raw.txt",
   "title": "CHAPTER 2 : LAWS OF MOTION (JEE PHYSICS)",
   "subject": "JEE Physics",
   "items": [

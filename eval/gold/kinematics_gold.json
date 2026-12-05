@@ -1,6 +1,6 @@
 {
   "verified": false,
-  "source": "data/raw/chapter_raw.txt",
+  "raw_path": "data/raw/chapter_raw.txt",
   "title": "CHAPTER 1: KINEMATICS (JEE PHYSICS)",
   "subject": "JEE Physics",
   "items": [

@@ -9,36 +9,51 @@
         {
           "item_count_match": 1.0,
           "type_accuracy": 1.0,
-          "stem_similarity": 0.9749505631740009,
-          "stem_exact_match": 0.6,
-          "options_exact_match": 0.75,
-          "correct_answer_accuracy": 1.0,
-          "raw_answer_accuracy": 1.0,
-          "solution_similarity": 0.9784903855506741,
-          "figures_match": 1.0,
-          "silent_repair_rate": 0.0
-        },
-        {
-          "item_count_match": 1.0,
-          "type_accuracy": 1.0,
-          "stem_similarity": 0.9734967816613959,
-          "stem_exact_match": 0.6,
+          "stem_similarity_strict": 0.9036554087386104,
+          "stem_similarity_canonical": 0.988300562943624,
+          "stem_exact_strict": 0.0,
+          "stem_exact_canonical": 0.8,
           "options_exact_match": 0.875,
           "correct_answer_accuracy": 1.0,
           "raw_answer_accuracy": 1.0,
-          "solution_similarity": 0.9557160876367113,
+          "solution_similarity_strict": 0.8521931307749265,
+          "solution_similarity_canonical": 0.9969884221530761,
+          "solution_exact_strict": 0.125,
+          "solution_exact_canonical": 0.625,
           "figures_match": 1.0,
           "silent_repair_rate": 0.0
         },
         {
           "item_count_match": 1.0,
           "type_accuracy": 1.0,
-          "stem_similarity": 0.9734967816613959,
-          "stem_exact_match": 0.6,
+          "stem_similarity_strict": 0.9035201474268785,
+          "stem_similarity_canonical": 0.9893010037290753,
+          "stem_exact_strict": 0.0,
+          "stem_exact_canonical": 0.8,
+          "options_exact_match": 0.875,
+          "correct_answer_accuracy": 1.0,
+          "raw_answer_accuracy": 1.0,
+          "solution_similarity_strict": 0.8592048894321437,
+          "solution_similarity_canonical": 0.9969884221530761,
+          "solution_exact_strict": 0.125,
+          "solution_exact_canonical": 0.625,
+          "figures_match": 1.0,
+          "silent_repair_rate": 0.0
+        },
+        {
+          "item_count_match": 1.0,
+          "type_accuracy": 1.0,
+          "stem_similarity_strict": 0.9062851907753902,
+          "stem_similarity_canonical": 0.9894719233796904,
+          "stem_exact_strict": 0.0,
+          "stem_exact_canonical": 0.8,
           "options_exact_match": 0.75,
           "correct_answer_accuracy": 1.0,
           "raw_answer_accuracy": 1.0,
-          "solution_similarity": 0.9532317443387849,
+          "solution_similarity_strict": 0.8604736099856383,
+          "solution_similarity_canonical": 0.9969884221530761,
+          "solution_exact_strict": 0.125,
+          "solution_exact_canonical": 0.625,
           "figures_match": 1.0,
           "silent_repair_rate": 0.0
         }
@@ -54,18 +69,28 @@
           "min": 1.0,
           "max": 1.0
         },
-        "stem_similarity": {
-          "mean": 0.9739813754989308,
-          "min": 0.9734967816613959,
-          "max": 0.9749505631740009
+        "stem_similarity_strict": {
+          "mean": 0.9044869156469597,
+          "min": 0.9035201474268785,
+          "max": 0.9062851907753902
         },
-        "stem_exact_match": {
-          "mean": 0.6,
-          "min": 0.6,
-          "max": 0.6
+        "stem_similarity_canonical": {
+          "mean": 0.9890244966841298,
+          "min": 0.988300562943624,
+          "max": 0.9894719233796904
+        },
+        "stem_exact_strict": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "stem_exact_canonical": {
+          "mean": 0.8,
+          "min": 0.8,
+          "max": 0.8
         },
         "options_exact_match": {
-          "mean": 0.7916666666666666,
+          "mean": 0.8333333333333334,
           "min": 0.75,
           "max": 0.875
         },
@@ -79,10 +104,25 @@
           "min": 1.0,
           "max": 1.0
         },
-        "solution_similarity": {
-          "mean": 0.9624794058420568,
-          "min": 0.9532317443387849,
-          "max": 0.9784903855506741
+        "solution_similarity_strict": {
+          "mean": 0.8572905433975695,
+          "min": 0.8521931307749265,
+          "max": 0.8604736099856383
+        },
+        "solution_similarity_canonical": {
+          "mean": 0.9969884221530761,
+          "min": 0.9969884221530761,
+          "max": 0.9969884221530761
+        },
+        "solution_exact_strict": {
+          "mean": 0.125,
+          "min": 0.125,
+          "max": 0.125
+        },
+        "solution_exact_canonical": {
+          "mean": 0.625,
+          "min": 0.625,
+          "max": 0.625
         },
         "figures_match": {
           "mean": 1.0,
@@ -102,36 +142,51 @@
         {
           "item_count_match": 1.0,
           "type_accuracy": 1.0,
-          "stem_similarity": 0.977657419149377,
-          "stem_exact_match": 0.75,
-          "options_exact_match": 0.9,
+          "stem_similarity_strict": 0.9112747844522052,
+          "stem_similarity_canonical": 0.982661478426254,
+          "stem_exact_strict": 0.08333333333333333,
+          "stem_exact_canonical": 0.75,
+          "options_exact_match": 0.0,
           "correct_answer_accuracy": 1.0,
           "raw_answer_accuracy": 1.0,
-          "solution_similarity": 0.794692545506,
+          "solution_similarity_strict": 0.7573285851572236,
+          "solution_similarity_canonical": 0.966739046096439,
+          "solution_exact_strict": 0.2,
+          "solution_exact_canonical": 0.3,
           "figures_match": 1.0,
           "silent_repair_rate": 0.0
         },
         {
           "item_count_match": 1.0,
           "type_accuracy": 1.0,
-          "stem_similarity": 0.9775549335251885,
-          "stem_exact_match": 0.75,
-          "options_exact_match": 0.9,
+          "stem_similarity_strict": 0.966668157600893,
+          "stem_similarity_canonical": 0.9832357049702086,
+          "stem_exact_strict": 0.3333333333333333,
+          "stem_exact_canonical": 0.75,
+          "options_exact_match": 0.8,
           "correct_answer_accuracy": 1.0,
           "raw_answer_accuracy": 1.0,
-          "solution_similarity": 0.8215184504555197,
+          "solution_similarity_strict": 0.7573285851572236,
+          "solution_similarity_canonical": 0.966739046096439,
+          "solution_exact_strict": 0.2,
+          "solution_exact_canonical": 0.3,
           "figures_match": 1.0,
           "silent_repair_rate": 0.0
         },
         {
           "item_count_match": 1.0,
           "type_accuracy": 1.0,
-          "stem_similarity": 0.977657419149377,
-          "stem_exact_match": 0.75,
-          "options_exact_match": 0.9,
+          "stem_similarity_strict": 0.9009040185761823,
+          "stem_similarity_canonical": 0.9832357049702086,
+          "stem_exact_strict": 0.0,
+          "stem_exact_canonical": 0.75,
+          "options_exact_match": 0.0,
           "correct_answer_accuracy": 1.0,
           "raw_answer_accuracy": 1.0,
-          "solution_similarity": 0.8224344809898709,
+          "solution_similarity_strict": 0.7573285851572236,
+          "solution_similarity_canonical": 0.966739046096439,
+          "solution_exact_strict": 0.2,
+          "solution_exact_canonical": 0.3,
           "figures_match": 1.0,
           "silent_repair_rate": 0.0
         }
@@ -147,20 +202,30 @@
           "min": 1.0,
           "max": 1.0
         },
-        "stem_similarity": {
-          "mean": 0.9776232572746475,
-          "min": 0.9775549335251885,
-          "max": 0.977657419149377
+        "stem_similarity_strict": {
+          "mean": 0.9262823202097602,
+          "min": 0.9009040185761823,
+          "max": 0.966668157600893
         },
-        "stem_exact_match": {
+        "stem_similarity_canonical": {
+          "mean": 0.9830442961222238,
+          "min": 0.982661478426254,
+          "max": 0.9832357049702086
+        },
+        "stem_exact_strict": {
+          "mean": 0.1388888888888889,
+          "min": 0.0,
+          "max": 0.3333333333333333
+        },
+        "stem_exact_canonical": {
           "mean": 0.75,
           "min": 0.75,
           "max": 0.75
         },
         "options_exact_match": {
-          "mean": 0.9,
-          "min": 0.9,
-          "max": 0.9
+          "mean": 0.26666666666666666,
+          "min": 0.0,
+          "max": 0.8
         },
         "correct_answer_accuracy": {
           "mean": 1.0,
@@ -172,10 +237,25 @@
           "min": 1.0,
           "max": 1.0
         },
-        "solution_similarity": {
-          "mean": 0.8128818256504635,
-          "min": 0.794692545506,
-          "max": 0.8224344809898709
+        "solution_similarity_strict": {
+          "mean": 0.7573285851572236,
+          "min": 0.7573285851572236,
+          "max": 0.7573285851572236
+        },
+        "solution_similarity_canonical": {
+          "mean": 0.966739046096439,
+          "min": 0.966739046096439,
+          "max": 0.966739046096439
+        },
+        "solution_exact_strict": {
+          "mean": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "solution_exact_canonical": {
+          "mean": 0.3,
+          "min": 0.3,
+          "max": 0.3
         },
         "figures_match": {
           "mean": 1.0,
@@ -190,15 +270,54 @@
       }
     }
   },
+  "error_preservation": {
+    "blank_option": {
+      "preserved": 3,
+      "total": 3
+    },
+    "odd_dollar": {
+      "preserved": 3,
+      "total": 3
+    },
+    "unbalanced_braces": {
+      "preserved": 6,
+      "total": 6
+    },
+    "missing_solution": {
+      "preserved": 6,
+      "total": 6
+    },
+    "missing_answer": {
+      "preserved": 3,
+      "total": 3
+    },
+    "out_of_range_answer": {
+      "preserved": 3,
+      "total": 3
+    },
+    "missing_figure": {
+      "preserved": 6,
+      "total": 6
+    },
+    "duplicate_number": {
+      "preserved": 6,
+      "total": 6
+    }
+  },
   "overall_field_means": {
     "item_count_match": 1.0,
     "type_accuracy": 1.0,
-    "stem_similarity": 0.9758023163867892,
-    "stem_exact_match": 0.675,
-    "options_exact_match": 0.8458333333333333,
+    "stem_similarity_strict": 0.91538461792836,
+    "stem_similarity_canonical": 0.9860343964031768,
+    "stem_exact_strict": 0.06944444444444445,
+    "stem_exact_canonical": 0.775,
+    "options_exact_match": 0.55,
     "correct_answer_accuracy": 1.0,
     "raw_answer_accuracy": 1.0,
-    "solution_similarity": 0.8876806157462602,
+    "solution_similarity_strict": 0.8073095642773965,
+    "solution_similarity_canonical": 0.9818637341247576,
+    "solution_exact_strict": 0.1625,
+    "solution_exact_canonical": 0.4625,
     "figures_match": 1.0,
     "silent_repair_rate": 0.0
   }
