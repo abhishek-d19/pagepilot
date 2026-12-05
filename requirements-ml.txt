@@ -1,3 +1,4 @@
 # Optional ML / Evaluation dependencies (keep core requirements.txt lightweight)
 -r requirements.txt
 sentence-transformers
+pytest

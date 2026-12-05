@@ -29,6 +29,10 @@ class Item(BaseModel):
         default=None,
         description="Answer exactly as written in the manuscript (e.g. 'E', 'B'), or null if missing",
     )
+    answer_format: Optional[Literal["single", "multi", "integer"]] = Field(
+        default=None,
+        description="Answer format: 'single', 'multi', or 'integer' (inferred in QA if null)",
+    )
     solution: Optional[str] = Field(
         default=None, description="Step-by-step solution with $...$ math, or null"
     )

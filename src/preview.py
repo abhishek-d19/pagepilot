@@ -74,9 +74,14 @@ def generate_preview(
                 )
                 options_html = f'<ul class="options">{opt_items}</ul>'
 
-            ans_html = (
-                f"<strong>Answer:</strong> ({html.escape(item.correct_answer)})"
+            display_ans = (
+                item.correct_answer
                 if item.correct_answer
+                else (item.raw_answer.strip() if item.raw_answer and item.raw_answer.strip() else None)
+            )
+            ans_html = (
+                f"<strong>Answer:</strong> {html.escape(display_ans)}"
+                if display_ans
                 else "<strong>Answer:</strong> <em>Missing</em>"
             )
             sol_text = (

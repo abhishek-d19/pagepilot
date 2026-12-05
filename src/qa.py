@@ -6,7 +6,60 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from src.duplicates import find_duplicates
-from src.schema import Chapter
+from src.schema import Chapter, Item
+
+_NUM_MAP = {"1": "A", "2": "B", "3": "C", "4": "D"}
+_NUMERIC_RE = re.compile(r"^[+-]?\d+(?:\.\d+)?$")
+
+
+def _clean_single_token(token: str, num_options: int) -> str:
+    """Strip wrappers like (), '.', 'Option', 'Ans' and map 1..len(options) -> A..D."""
+    s = token.strip()
+    s = re.sub(r"^(?:correct\s+)?(?:option|ans(?:wer)?)\s*[:.\-]?\s*", "", s, flags=re.IGNORECASE)
+    s = s.strip().strip("()").rstrip(".").strip().upper()
+    if s in _NUM_MAP and 1 <= int(s) <= num_options:
+        return _NUM_MAP[s]
+    return s
+
+
+def infer_answer_format(item: Item) -> str:
+    """Infer 'single', 'multi', or 'integer' if item.answer_format is unset."""
+    if item.answer_format in ("single", "multi", "integer"):
+        return item.answer_format
+    raw = (item.raw_answer or "").strip()
+    if not item.options and raw and _NUMERIC_RE.match(raw):
+        return "integer"
+    if raw and ("," in raw or "&" in raw or re.search(r"\band\b", raw, flags=re.IGNORECASE)):
+        parts = [p.strip() for p in re.split(r"[,&]|\band\b", raw, flags=re.IGNORECASE) if p.strip()]
+        if len(parts) >= 2:
+            n_opts = len(item.options or {})
+            cleaned = [_clean_single_token(p, n_opts) for p in parts]
+            if all(c in {"A", "B", "C", "D"} for c in cleaned):
+                return "multi"
+    return "single"
+
+
+def normalise_answer(
+    raw: str | None,
+    options: dict[str, str] | None = None,
+    answer_format: str = "single",
+) -> list[str]:
+    """Normalise raw answer text into a list of canonical labels (or numeric value for integer)."""
+    if not raw or not raw.strip():
+        return []
+    if answer_format == "integer":
+        s = re.sub(r"^(?:correct\s+)?(?:ans(?:wer)?)\s*[:.\-]?\s*", "", raw.strip(), flags=re.IGNORECASE)
+        s = s.strip().strip("()").strip()
+        return [s] if _NUMERIC_RE.match(s) else []
+
+    n_opts = len(options or {})
+    if answer_format == "multi":
+        parts = [p for p in re.split(r"[,&]|\band\b", raw, flags=re.IGNORECASE) if p.strip()]
+        out = [_clean_single_token(p, n_opts) for p in parts]
+        return [x for x in out if x]
+
+    tok = _clean_single_token(raw, n_opts)
+    return [tok] if tok else []
 
 
 @dataclass
@@ -126,10 +179,11 @@ def run_qa(
                         )
                     expected_num = item.number + 1
 
-            # 4. Options & empty/missing option text
-            if not item.options:
+            # 4. Options & empty/missing option text (integer questions need no options)
+            fmt = infer_answer_format(item)
+            if fmt != "integer" and not item.options:
                 issues.append(QAIssue("ERROR", item.item_id, "Question has no options."))
-            else:
+            elif item.options:
                 for key, val in item.options.items():
                     if not val or not val.strip():
                         issues.append(
@@ -148,26 +202,33 @@ def run_qa(
                                 QAIssue("ERROR", item.item_id, f"Option {expected_lbl} has no text.")
                             )
 
-            # 5. Missing answer or raw_answer / correct_answer not in options
-            ans_to_check = (
-                item.raw_answer.strip().upper()
-                if item.raw_answer and item.raw_answer.strip()
+            # 5. Answer check by format
+            ans_src = (
+                item.raw_answer
+                if (item.raw_answer and item.raw_answer.strip())
                 else item.correct_answer
             )
-            if ans_to_check:
-                ans_to_check = re.sub(r"^\(([A-Z])\)$", r"\1", ans_to_check)
-            if not ans_to_check:
-                issues.append(
-                    QAIssue("ERROR", item.item_id, "Question is missing correct_answer.")
-                )
-            elif not item.options or ans_to_check not in item.options:
-                issues.append(
-                    QAIssue(
-                        "ERROR",
-                        item.item_id,
-                        f"correct_answer '{ans_to_check}' is not in options {list((item.options or {}).keys())}.",
+            if fmt == "integer":
+                if not normalise_answer(ans_src, item.options, "integer"):
+                    issues.append(
+                        QAIssue("ERROR", item.item_id, "Integer question is missing a numeric answer.")
                     )
-                )
+            else:
+                labels = normalise_answer(ans_src, item.options, fmt)
+                if not labels:
+                    issues.append(
+                        QAIssue("ERROR", item.item_id, "Question is missing correct_answer.")
+                    )
+                else:
+                    for lbl in labels:
+                        if not item.options or lbl not in item.options:
+                            issues.append(
+                                QAIssue(
+                                    "ERROR",
+                                    item.item_id,
+                                    f"correct_answer '{lbl}' is not in options {list((item.options or {}).keys())}.",
+                                )
+                            )
 
             # 6. Missing solution & LaTeX check on solution
             if not item.solution or not item.solution.strip():

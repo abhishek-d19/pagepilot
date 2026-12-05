@@ -61,6 +61,7 @@ rules for empty options and `$` counts in stems, options and solutions.
 **Final result: 8 of 8 caught.** The Kinematics sample still reports its original 5 issues.
 
 ## Limitations
+- Supported question formats in QA: `single` (A–D or 1–4 within option count), `multi` (comma/`and`/`&`-separated labels), and `integer` (numeric answer, no options required). Remaining known gap: semantically wrong answer keys (e.g., marking `B` when `C` is physically correct) cannot be detected by rule-based QA.
 - LLM output is non-deterministic, so "never repair" instructions reduce silent fixes
   but cannot guarantee them. A deterministic pre-check on the raw text (counting `$`
   and braces before the LLM runs) is the next step.
