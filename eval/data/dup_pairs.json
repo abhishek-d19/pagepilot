@@ -1,0 +1,422 @@
+[
+  {
+    "id": "exact_1",
+    "text_a": "A cyclist starts from rest and accelerates uniformly at 2 m/s^2 for 5 seconds. What is the distance covered? A) 15 m B) 25 m C) 50 m D) 10 m",
+    "text_b": "A cyclist starts from rest and accelerates uniformly at 2 m/s^2 for 5 s. Find the distance covered. A) 15 m B) 25 m C) 50 m D) 10 m",
+    "label": 1,
+    "category": "exact_or_near_exact"
+  },
+  {
+    "id": "exact_2",
+    "text_a": "A 5 kg block is pulled on a smooth horizontal surface by a horizontal force of 20 N. Find the acceleration of the block.",
+    "text_b": "A 5 kg block is pulled on a smooth horizontal surface by a 20 N horizontal force. Find its acceleration.",
+    "label": 1,
+    "category": "exact_or_near_exact"
+  },
+  {
+    "id": "exact_3",
+    "text_a": "A ball is thrown vertically upwards with speed u. The maximum height H reached is u^2/(2g). If initial speed is doubled, by what factor does H increase?",
+    "text_b": "A ball is thrown vertically upward with speed u. Maximum height H = u^2/(2g). If the initial speed is doubled, by what factor does maximum height increase?",
+    "label": 1,
+    "category": "exact_or_near_exact"
+  },
+  {
+    "id": "exact_4",
+    "text_a": "A car accelerates from 10 m/s to 30 m/s while covering a distance of 100 m. What is its uniform acceleration?",
+    "text_b": "A car accelerates uniformly from 10 m/s to 30 m/s over a distance of 100 m. Find its acceleration.",
+    "label": 1,
+    "category": "exact_or_near_exact"
+  },
+  {
+    "id": "exact_5",
+    "text_a": "A projectile is fired at an angle of 30 deg with the horizontal with speed 40 m/s. Take g = 10 m/s^2. What is its speed at the highest point?",
+    "text_b": "A projectile is launched at 30 deg to the horizontal with speed 40 m/s (g = 10 m/s^2). Find its speed at the highest point.",
+    "label": 1,
+    "category": "exact_or_near_exact"
+  },
+  {
+    "id": "exact_6",
+    "text_a": "Two trains A and B of lengths 100 m each move on parallel tracks in opposite directions with speeds 15 m/s and 25 m/s. How long do they take to cross each other?",
+    "text_b": "Two trains A and B, each 100 m long, move on parallel tracks in opposite directions at 15 m/s and 25 m/s. Time to cross completely?",
+    "label": 1,
+    "category": "exact_or_near_exact"
+  },
+  {
+    "id": "exact_7",
+    "text_a": "A 2 kg body changes its velocity from 3 m/s to 9 m/s in 3 s under a constant force. What is the magnitude of the force?",
+    "text_b": "A body of mass 2 kg changes velocity from 3 m/s to 9 m/s in 3 s under constant force. Find the force magnitude.",
+    "label": 1,
+    "category": "exact_or_near_exact"
+  },
+  {
+    "id": "exact_8",
+    "text_a": "A block of mass 10 kg rests on a rough horizontal floor with mu = 0.4. Take g = 10 m/s^2. What minimum horizontal force starts the block moving?",
+    "text_b": "A 10 kg block rests on a rough horizontal floor (mu = 0.4, g = 10 m/s^2). Minimum horizontal force needed to start motion?",
+    "label": 1,
+    "category": "exact_or_near_exact"
+  },
+  {
+    "id": "exact_9",
+    "text_a": "A 0.5 kg ball moving at 10 m/s is brought to rest by a wall in 0.1 s. What is the average force exerted by the wall?",
+    "text_b": "A ball of mass 0.5 kg moving at 10 m/s is stopped by a wall in 0.1 s. Find the average force exerted by the wall.",
+    "label": 1,
+    "category": "exact_or_near_exact"
+  },
+  {
+    "id": "exact_10",
+    "text_a": "Two blocks of masses 2 kg and 3 kg are connected by a light string over a smooth pulley. Take g = 10 m/s^2. Find the acceleration.",
+    "text_b": "Two masses 2 kg and 3 kg are connected by a light string passing over a smooth light pulley (g = 10 m/s^2). Find their acceleration.",
+    "label": 1,
+    "category": "exact_or_near_exact"
+  },
+  {
+    "id": "exact_11",
+    "text_a": "A lift of mass 500 kg accelerates upward at 2 m/s^2. What is the tension in the cable? (g = 10 m/s^2)",
+    "text_b": "A 500 kg lift accelerates upwards at 2 m/s^2 (g = 10 m/s^2). Find the cable tension.",
+    "label": 1,
+    "category": "exact_or_near_exact"
+  },
+  {
+    "id": "exact_12",
+    "text_a": "A 60 kg person stands on a weighing scale in a lift moving downward with constant velocity 2 m/s. What does the scale read? (g = 10 m/s^2)",
+    "text_b": "A 60 kg person stands on a weighing scale inside a lift moving down at constant velocity 2 m/s (g = 10 m/s^2). Scale reading?",
+    "label": 1,
+    "category": "exact_or_near_exact"
+  },
+  {
+    "id": "exact_13",
+    "text_a": "The momentum of a particle varies with time as p = 4t^2 kg m/s. What is the force on the particle at t = 2 s?",
+    "text_b": "A particle's momentum varies as p = 4t^2 kg m/s (t in seconds). Find the force at t = 2 s.",
+    "label": 1,
+    "category": "exact_or_near_exact"
+  },
+  {
+    "id": "exact_14",
+    "text_a": "A 1200 kg car moving at 20 m/s is brought to rest by brakes with mu = 0.5. Find the stopping distance. (g = 10 m/s^2)",
+    "text_b": "A car of mass 1200 kg moving at 20 m/s stops via brakes with friction coefficient mu = 0.5 (g = 10 m/s^2). Find stopping distance.",
+    "label": 1,
+    "category": "exact_or_near_exact"
+  },
+  {
+    "id": "exact_15",
+    "text_a": "A stone is projected from a cliff of height 45 m with horizontal velocity 20 m/s. Taking g = 10 m/s^2, find the horizontal distance from the base.",
+    "text_b": "A stone is thrown horizontally at 20 m/s from a 45 m high cliff (g = 10 m/s^2). Find horizontal range from cliff base.",
+    "label": 1,
+    "category": "exact_or_near_exact"
+  },
+  {
+    "id": "para_1",
+    "text_a": "Starting from rest, a rider speeds up at a steady 2 m/s^2 for 5 seconds. How far does the rider travel?",
+    "text_b": "A cyclist begins at 0 m/s and maintains uniform acceleration of 2 m/s^2 over 5 s. Compute total displacement.",
+    "label": 1,
+    "category": "paraphrase"
+  },
+  {
+    "id": "para_2",
+    "text_a": "A horizontal pull of 20 N acts on a 5 kg crate resting on a frictionless table. Calculate its acceleration.",
+    "text_b": "What acceleration does a 5 kg mass experience when pushed by 20 N along a smooth flat plane?",
+    "label": 1,
+    "category": "paraphrase"
+  },
+  {
+    "id": "para_3",
+    "text_a": "An object is tossed straight up. If we double its launch speed, how many times larger is its peak altitude?",
+    "text_b": "A ball is projected vertically upward. Doubling the initial velocity multiplies the maximum height reached by what factor?",
+    "label": 1,
+    "category": "paraphrase"
+  },
+  {
+    "id": "para_4",
+    "text_a": "A vehicle increases speed from 10 m/s to 30 m/s in 100 m with constant acceleration. Determine the acceleration.",
+    "text_b": "Over a 100 m stretch, a car speeds up uniformly from 10 m/s to 30 m/s. What is its acceleration?",
+    "label": 1,
+    "category": "paraphrase"
+  },
+  {
+    "id": "para_5",
+    "text_a": "A cannonball is shot at 40 m/s at 30 deg above ground (g = 10 m/s^2). How fast is it moving at the apex?",
+    "text_b": "Fired at 30 deg elevation with 40 m/s initial speed (g = 10 m/s^2), what is the projectile's speed at maximum height?",
+    "label": 1,
+    "category": "paraphrase"
+  },
+  {
+    "id": "para_6",
+    "text_a": "Two 100 m trains approach each other on adjacent tracks at 15 m/s and 25 m/s. How many seconds until they pass completely?",
+    "text_b": "Find the time required for two 100 m long trains travelling in opposite directions at 15 m/s and 25 m/s to clear each other.",
+    "label": 1,
+    "category": "paraphrase"
+  },
+  {
+    "id": "para_7",
+    "text_a": "In 3 s, a constant force boosts a 2 kg object from 3 m/s to 9 m/s. Compute the applied force.",
+    "text_b": "A 2 kg mass accelerates steadily from 3 m/s to 9 m/s over 3 seconds. What force acts on it?",
+    "label": 1,
+    "category": "paraphrase"
+  },
+  {
+    "id": "para_8",
+    "text_a": "On a rough floor (mu = 0.4, g = 10 m/s^2), a 10 kg box sits still. Find the threshold horizontal push to move it.",
+    "text_b": "What least horizontal force will overcome static friction (mu = 0.4) for a 10 kg block on a level surface (g = 10 m/s^2)?",
+    "label": 1,
+    "category": "paraphrase"
+  },
+  {
+    "id": "para_9",
+    "text_a": "A 0.5 kg sphere hits a rigid wall at 10 m/s and stops in 0.1 s. Estimate the mean force from the wall.",
+    "text_b": "What average force does a wall apply to halt a 0.5 kg ball travelling at 10 m/s within 0.1 seconds?",
+    "label": 1,
+    "category": "paraphrase"
+  },
+  {
+    "id": "para_10",
+    "text_a": "Over a frictionless pulley, a light cord links 2 kg and 3 kg blocks (g = 10 m/s^2). Find system acceleration.",
+    "text_b": "An Atwood machine carries 2 kg and 3 kg masses on a massless string (g = 10 m/s^2). Calculate the magnitude of acceleration.",
+    "label": 1,
+    "category": "paraphrase"
+  },
+  {
+    "id": "para_11",
+    "text_a": "An elevator of 500 kg rises with 2 m/s^2 upward acceleration (g = 10 m/s^2). Find the supporting cable's tension.",
+    "text_b": "Calculate the tension in the hoist cable of a 500 kg elevator accelerating upward at 2 m/s^2, taking g = 10 m/s^2.",
+    "label": 1,
+    "category": "paraphrase"
+  },
+  {
+    "id": "para_12",
+    "text_a": "A 60 kg passenger rides an elevator descending steadily at 2 m/s (g = 10 m/s^2). What weight does the floor scale show?",
+    "text_b": "Inside a lift moving downward at uniform 2 m/s, a 60 kg person stands on a weighing machine (g = 10 m/s^2). Find the reading.",
+    "label": 1,
+    "category": "paraphrase"
+  },
+  {
+    "id": "para_13",
+    "text_a": "Given linear momentum p = 4t^2 kg m/s, determine the net force acting at t = 2 s.",
+    "text_b": "If a particle's momentum grows with time as p = 4t^2 kg m/s, what is the instantaneous force at t = 2 s?",
+    "label": 1,
+    "category": "paraphrase"
+  },
+  {
+    "id": "para_14",
+    "text_a": "Braking with friction coefficient 0.5 (g = 10 m/s^2), how far does a 1200 kg car at 20 m/s skid before stopping?",
+    "text_b": "A 1200 kg vehicle travelling at 20 m/s locks its brakes (mu = 0.5, g = 10 m/s^2). Compute the stopping distance.",
+    "label": 1,
+    "category": "paraphrase"
+  },
+  {
+    "id": "para_15",
+    "text_a": "Launched horizontally at 20 m/s from a 45 m cliff (g = 10 m/s^2), where does the stone hit the ground from the cliff foot?",
+    "text_b": "A rock is thrown sideways at 20 m/s off a 45 m tall cliff (g = 10 m/s^2). How far from the base does it land?",
+    "label": 1,
+    "category": "paraphrase"
+  },
+  {
+    "id": "hardneg_1",
+    "text_a": "A cyclist starts from rest and accelerates uniformly at 2 m/s^2 for 5 seconds. What is the distance covered?",
+    "text_b": "A cyclist starts from rest and accelerates uniformly at 4 m/s^2 for 8 seconds. What is the distance covered?",
+    "label": 0,
+    "category": "hard_negative"
+  },
+  {
+    "id": "hardneg_2",
+    "text_a": "A 5 kg block is pulled on a smooth horizontal surface by a horizontal force of 20 N. Find the acceleration of the block.",
+    "text_b": "A 10 kg block is pulled on a smooth horizontal surface by a horizontal force of 50 N. Find the acceleration of the block.",
+    "label": 0,
+    "category": "hard_negative"
+  },
+  {
+    "id": "hardneg_3",
+    "text_a": "A car accelerates from 10 m/s to 30 m/s while covering a distance of 100 m. What is its uniform acceleration?",
+    "text_b": "A car accelerates from 5 m/s to 25 m/s while covering a distance of 150 m. What is its uniform acceleration?",
+    "label": 0,
+    "category": "hard_negative"
+  },
+  {
+    "id": "hardneg_4",
+    "text_a": "A projectile is fired at an angle of 30 deg with the horizontal with speed 40 m/s. Take g = 10 m/s^2. What is its speed at the highest point?",
+    "text_b": "A projectile is fired at an angle of 60 deg with the horizontal with speed 80 m/s. Take g = 10 m/s^2. What is its speed at the highest point?",
+    "label": 0,
+    "category": "hard_negative"
+  },
+  {
+    "id": "hardneg_5",
+    "text_a": "Two trains A and B of lengths 100 m each move on parallel tracks in opposite directions with speeds 15 m/s and 25 m/s. How long do they take to cross?",
+    "text_b": "Two trains A and B of lengths 150 m each move on parallel tracks in opposite directions with speeds 20 m/s and 30 m/s. How long do they take to cross?",
+    "label": 0,
+    "category": "hard_negative"
+  },
+  {
+    "id": "hardneg_6",
+    "text_a": "A 2 kg body changes its velocity from 3 m/s to 9 m/s in 3 s under a constant force. What is the magnitude of the force?",
+    "text_b": "A 4 kg body changes its velocity from 2 m/s to 14 m/s in 6 s under a constant force. What is the magnitude of the force?",
+    "label": 0,
+    "category": "hard_negative"
+  },
+  {
+    "id": "hardneg_7",
+    "text_a": "A block of mass 10 kg rests on a rough horizontal floor with mu = 0.4. Take g = 10 m/s^2. What minimum horizontal force starts it moving?",
+    "text_b": "A block of mass 20 kg rests on a rough horizontal floor with mu = 0.3. Take g = 10 m/s^2. What minimum horizontal force starts it moving?",
+    "label": 0,
+    "category": "hard_negative"
+  },
+  {
+    "id": "hardneg_8",
+    "text_a": "A 0.5 kg ball moving at 10 m/s is brought to rest by a wall in 0.1 s. What is the average force exerted by the wall?",
+    "text_b": "A 0.2 kg ball moving at 15 m/s is brought to rest by a wall in 0.05 s. What is the average force exerted by the wall?",
+    "label": 0,
+    "category": "hard_negative"
+  },
+  {
+    "id": "hardneg_9",
+    "text_a": "Two blocks of masses 2 kg and 3 kg are connected by a light string over a smooth pulley. Take g = 10 m/s^2. Find the acceleration.",
+    "text_b": "Two blocks of masses 4 kg and 6 kg are connected by a light string over a smooth pulley. Take g = 10 m/s^2. Find the acceleration.",
+    "label": 0,
+    "category": "hard_negative"
+  },
+  {
+    "id": "hardneg_10",
+    "text_a": "A lift of mass 500 kg accelerates upward at 2 m/s^2. What is the tension in the cable? (g = 10 m/s^2)",
+    "text_b": "A lift of mass 800 kg accelerates upward at 3 m/s^2. What is the tension in the cable? (g = 10 m/s^2)",
+    "label": 0,
+    "category": "hard_negative"
+  },
+  {
+    "id": "hardneg_11",
+    "text_a": "A 60 kg person stands on a weighing scale in a lift moving downward at constant velocity 2 m/s. What does the scale read? (g = 10 m/s^2)",
+    "text_b": "A 75 kg person stands on a weighing scale in a lift moving downward at constant velocity 5 m/s. What does the scale read? (g = 10 m/s^2)",
+    "label": 0,
+    "category": "hard_negative"
+  },
+  {
+    "id": "hardneg_12",
+    "text_a": "The momentum of a particle varies with time as p = 4t^2 kg m/s. What is the force on the particle at t = 2 s?",
+    "text_b": "The momentum of a particle varies with time as p = 6t^2 kg m/s. What is the force on the particle at t = 3 s?",
+    "label": 0,
+    "category": "hard_negative"
+  },
+  {
+    "id": "hardneg_13",
+    "text_a": "A 1200 kg car moving at 20 m/s is brought to rest by brakes with mu = 0.5. Find the stopping distance. (g = 10 m/s^2)",
+    "text_b": "A 1500 kg car moving at 30 m/s is brought to rest by brakes with mu = 0.6. Find the stopping distance. (g = 10 m/s^2)",
+    "label": 0,
+    "category": "hard_negative"
+  },
+  {
+    "id": "hardneg_14",
+    "text_a": "A stone is projected from a cliff of height 45 m with horizontal velocity 20 m/s. Taking g = 10 m/s^2, find the horizontal distance.",
+    "text_b": "A stone is projected from a cliff of height 80 m with horizontal velocity 15 m/s. Taking g = 10 m/s^2, find the horizontal distance.",
+    "label": 0,
+    "category": "hard_negative"
+  },
+  {
+    "id": "hardneg_15",
+    "text_a": "A boat capable of 5 m/s in still water crosses a 200 m wide river flowing at 3 m/s along the shortest path. Find time taken.",
+    "text_b": "A boat capable of 10 m/s in still water crosses a 400 m wide river flowing at 6 m/s along the shortest path. Find time taken.",
+    "label": 0,
+    "category": "hard_negative"
+  },
+  {
+    "id": "unrel_1",
+    "text_a": "A cyclist starts from rest and accelerates uniformly at 2 m/s^2 for 5 seconds. What is the distance covered?",
+    "text_b": "A 1200 kg car moving at 20 m/s is brought to rest by brakes with mu = 0.5. Find the stopping distance.",
+    "label": 0,
+    "category": "unrelated"
+  },
+  {
+    "id": "unrel_2",
+    "text_a": "A 5 kg block is pulled on a smooth horizontal surface by a 20 N force. Find acceleration.",
+    "text_b": "Two trains A and B of lengths 100 m each move in opposite directions at 15 m/s and 25 m/s.",
+    "label": 0,
+    "category": "unrelated"
+  },
+  {
+    "id": "unrel_3",
+    "text_a": "A ball is thrown vertically upwards with speed u. If speed doubles, by what factor does max height increase?",
+    "text_b": "The momentum of a particle varies with time as p = 4t^2 kg m/s. Find the force at t = 2 s.",
+    "label": 0,
+    "category": "unrelated"
+  },
+  {
+    "id": "unrel_4",
+    "text_a": "A stone is projected from a 45 m cliff horizontally at 20 m/s. Find horizontal distance.",
+    "text_b": "A 60 kg person stands on a scale in a lift moving downward at constant 2 m/s.",
+    "label": 0,
+    "category": "unrelated"
+  },
+  {
+    "id": "unrel_5",
+    "text_a": "A projectile is fired at 30 deg with speed 40 m/s. What is its speed at the highest point?",
+    "text_b": "Two blocks of masses 2 kg and 3 kg are connected over a smooth pulley. Find acceleration.",
+    "label": 0,
+    "category": "unrelated"
+  },
+  {
+    "id": "unrel_6",
+    "text_a": "A boat capable of 5 m/s crosses a 200 m river flowing at 3 m/s. Find crossing time.",
+    "text_b": "A block of mass 10 kg rests on a rough floor with mu = 0.4. Find minimum horizontal force.",
+    "label": 0,
+    "category": "unrelated"
+  },
+  {
+    "id": "unrel_7",
+    "text_a": "A 0.5 kg ball at 10 m/s is stopped by a wall in 0.1 s. Find average force.",
+    "text_b": "A car accelerates from 10 m/s to 30 m/s while covering 100 m. Find uniform acceleration.",
+    "label": 0,
+    "category": "unrelated"
+  },
+  {
+    "id": "unrel_8",
+    "text_a": "A lift of mass 500 kg accelerates upward at 2 m/s^2. Find tension in the cable.",
+    "text_b": "The velocity-time graph of a particle is a rectangle and a triangle. Find displacement from t=0 to 6 s.",
+    "label": 0,
+    "category": "unrelated"
+  },
+  {
+    "id": "unrel_9",
+    "text_a": "A 2 kg body changes velocity from 3 m/s to 9 m/s in 3 s. Find the force.",
+    "text_b": "A stone is thrown horizontally off a 45 m cliff. Find time to fall.",
+    "label": 0,
+    "category": "unrelated"
+  },
+  {
+    "id": "unrel_10",
+    "text_a": "A block of 10 kg rests on a floor with mu = 0.4. Minimum force to start motion?",
+    "text_b": "A projectile launched at 30 deg has speed 40 m/s. Find speed at peak.",
+    "label": 0,
+    "category": "unrelated"
+  },
+  {
+    "id": "unrel_11",
+    "text_a": "The momentum of a particle is p = 4t^2 kg m/s. Find force at t = 2 s.",
+    "text_b": "Two trains of 100 m each cross in opposite directions at 15 m/s and 25 m/s.",
+    "label": 0,
+    "category": "unrelated"
+  },
+  {
+    "id": "unrel_12",
+    "text_a": "A 1200 kg car at 20 m/s stops with mu = 0.5. Find stopping distance.",
+    "text_b": "A boat moves at 5 m/s across a 200 m river flowing at 3 m/s.",
+    "label": 0,
+    "category": "unrelated"
+  },
+  {
+    "id": "unrel_13",
+    "text_a": "A cyclist starts from rest with 2 m/s^2 for 5 s. Distance covered?",
+    "text_b": "A 500 kg lift accelerates upward at 2 m/s^2. Cable tension?",
+    "label": 0,
+    "category": "unrelated"
+  },
+  {
+    "id": "unrel_14",
+    "text_a": "Two blocks of 2 kg and 3 kg hang over a smooth pulley. Find acceleration.",
+    "text_b": "A 0.5 kg ball at 10 m/s stops in 0.1 s against a wall. Average force?",
+    "label": 0,
+    "category": "unrelated"
+  },
+  {
+    "id": "unrel_15",
+    "text_a": "A 60 kg person stands on a weighing scale in a lift at constant 2 m/s downward.",
+    "text_b": "A car speeds up from 10 m/s to 30 m/s over 100 m. Find acceleration.",
+    "label": 0,
+    "category": "unrelated"
+  }
+]

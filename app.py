@@ -8,6 +8,7 @@ from pathlib import Path
 import streamlit as st
 import streamlit.components.v1 as components
 
+from src.duplicates import find_duplicates
 from src.preview import generate_preview
 from src.qa import run_qa
 from src.tag_llm import tag_chapter
@@ -81,6 +82,7 @@ with tab_pipeline:
                 with st.spinner("Running PagePilot pipeline..."):
                     chapter = tag_chapter(raw_path=raw_path, out_path=json_path, use_cache=use_cache)
                     issues = run_qa(chapter, assets_dir=Path("data/assets"), report_path=report_path)
+                    dup_pairs, dup_available = find_duplicates(chapter)
                     export_xml(chapter, out_path=xml_path)
                     generate_preview(chapter, issues=issues, out_path=preview_path)
 
@@ -94,6 +96,15 @@ with tab_pipeline:
                     "issues": [
                         {"Severity": i.severity, "Item ID": i.item_id, "Message": i.message}
                         for i in issues
+                    ],
+                    "dup_available": dup_available,
+                    "duplicates": [
+                        {
+                            "Pair IDs": f"{p.item_a} & {p.item_b}",
+                            "Similarity": f"{p.similarity:.2f}",
+                            "Type": p.kind,
+                        }
+                        for p in dup_pairs
                     ],
                     "json_bytes": json_path.read_bytes(),
                     "xml_bytes": xml_path.read_bytes(),
@@ -114,11 +125,21 @@ with tab_pipeline:
         m3.metric("Warnings", res["warnings"])
         m4.metric("Elapsed", f"{res['elapsed']:.2f}s")
 
-        st.markdown("#### QA Issues")
-        if res["issues"]:
-            st.table(res["issues"])
-        else:
-            st.success("No QA issues found!")
+        col_qa, col_dup = st.columns(2)
+        with col_qa:
+            st.markdown("#### QA Issues")
+            if res["issues"]:
+                st.table(res["issues"])
+            else:
+                st.success("No QA issues found!")
+        with col_dup:
+            st.markdown("#### Possible duplicates")
+            if not res.get("dup_available", False):
+                st.info("`sentence-transformers` not installed; duplicate check skipped.")
+            elif res.get("duplicates"):
+                st.table(res["duplicates"])
+            else:
+                st.success("No near-duplicate pairs found.")
 
         st.markdown("#### Downloads")
         d1, d2, d3, d4 = st.columns(4)

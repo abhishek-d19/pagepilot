@@ -1,2 +1,3 @@
-# ML / Evaluation harness uses Python stdlib (difflib, re, statistics) + core requirements.txt
+# Optional ML / Evaluation dependencies (keep core requirements.txt lightweight)
 -r requirements.txt
+sentence-transformers

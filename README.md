@@ -72,6 +72,11 @@ rules for empty options and `$` counts in stems, options and solutions.
 2. **MathType / plugin integration:** Convert LaTeX to MathML/MathType objects for native InDesign typesetting.
 3. **Batch multi-chapter processing:** Iterate over entire book directories with consolidated QA dashboards.
 
+## ML Layer (Branch `v2-ml`)
+- **LLM Evaluation Harness (`eval/evaluate.py`):** Runs the Gemini tagger `N` times against gold JSONs (`eval/gold/`), reporting per-field accuracy/similarity (mean, min/max across runs) and `silent_repair_rate` (`0.0%` across 3 runs on both chapters, preliminary unverified templates).
+- **Near-Duplicate Detection (`src/duplicates.py`):** Optional `sentence-transformers` (`all-MiniLM-L6-v2`) check paired with numeric/unit extraction to separate true duplicates from `"same-wording-different-numbers"` templates (`96.6%` test F1 vs `78.9%` cosine-only on `eval/data/dup_pairs.json`). Core `run.py` and `app.py` work without it if uninstalled.
+- **ML Limitations:** `dup_pairs.json` is a small synthetic dataset (60 pairs: 30 dev, 30 test) and the similarity threshold (`0.50`) was tuned on dev only; gold templates in `eval/gold/` require manual verification before final reporting.
+
 ## Resume Bullets
 - Built **PagePilot**, an end-to-end Python + Gemini (`google-genai`) pipeline that converts unstructured JEE Physics manuscripts into Pydantic-validated JSON, InDesign-ready XML, and a KaTeX HTML preview.
 - Implemented an automated QA engine checking LaTeX delimiter/brace balance, missing solutions, option-answer mismatches, duplicate numbering, and missing figure assets, surfacing issues in Markdown reports and HTML QA badges.

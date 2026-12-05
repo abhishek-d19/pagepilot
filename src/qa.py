@@ -5,6 +5,7 @@ from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
+from src.duplicates import find_duplicates
 from src.schema import Chapter
 
 
@@ -197,6 +198,30 @@ def run_qa(
     else:
         for issue in issues:
             lines.append(f"- **[{issue.severity}]** `{issue.item_id}`: {issue.message}")
+
+    # Optional near-duplicate detection (skipped cleanly if sentence-transformers missing)
+    dup_pairs, dup_available = find_duplicates(chapter)
+    if dup_available:
+        lines.extend(["", "## Possible Duplicates", ""])
+        if not dup_pairs:
+            lines.append("No near-duplicate question pairs detected.")
+        else:
+            true_dups = [p for p in dup_pairs if p.kind == "duplicate"]
+            diff_nums = [p for p in dup_pairs if p.kind == "same-wording-different-numbers"]
+            if true_dups:
+                lines.append("### True Duplicates")
+                for p in true_dups:
+                    lines.append(
+                        f"- `{p.item_a}` & `{p.item_b}` — similarity `{p.similarity:.2f}` (`{p.kind}`)"
+                    )
+                lines.append("")
+            if diff_nums:
+                lines.append("### Same Wording, Different Numbers")
+                for p in diff_nums:
+                    lines.append(
+                        f"- `{p.item_a}` & `{p.item_b}` — similarity `{p.similarity:.2f}` (`{p.kind}`)"
+                    )
+                lines.append("")
 
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
