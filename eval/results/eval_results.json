@@ -1,0 +1,205 @@
+{
+  "model": "gemini-3.5-flash",
+  "runs": 3,
+  "has_unverified": true,
+  "chapters": {
+    "kinematics": {
+      "verified": false,
+      "runs": [
+        {
+          "item_count_match": 1.0,
+          "type_accuracy": 1.0,
+          "stem_similarity": 0.9749505631740009,
+          "stem_exact_match": 0.6,
+          "options_exact_match": 0.75,
+          "correct_answer_accuracy": 1.0,
+          "raw_answer_accuracy": 1.0,
+          "solution_similarity": 0.9784903855506741,
+          "figures_match": 1.0,
+          "silent_repair_rate": 0.0
+        },
+        {
+          "item_count_match": 1.0,
+          "type_accuracy": 1.0,
+          "stem_similarity": 0.9734967816613959,
+          "stem_exact_match": 0.6,
+          "options_exact_match": 0.875,
+          "correct_answer_accuracy": 1.0,
+          "raw_answer_accuracy": 1.0,
+          "solution_similarity": 0.9557160876367113,
+          "figures_match": 1.0,
+          "silent_repair_rate": 0.0
+        },
+        {
+          "item_count_match": 1.0,
+          "type_accuracy": 1.0,
+          "stem_similarity": 0.9734967816613959,
+          "stem_exact_match": 0.6,
+          "options_exact_match": 0.75,
+          "correct_answer_accuracy": 1.0,
+          "raw_answer_accuracy": 1.0,
+          "solution_similarity": 0.9532317443387849,
+          "figures_match": 1.0,
+          "silent_repair_rate": 0.0
+        }
+      ],
+      "summary": {
+        "item_count_match": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "type_accuracy": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "stem_similarity": {
+          "mean": 0.9739813754989308,
+          "min": 0.9734967816613959,
+          "max": 0.9749505631740009
+        },
+        "stem_exact_match": {
+          "mean": 0.6,
+          "min": 0.6,
+          "max": 0.6
+        },
+        "options_exact_match": {
+          "mean": 0.7916666666666666,
+          "min": 0.75,
+          "max": 0.875
+        },
+        "correct_answer_accuracy": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "raw_answer_accuracy": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "solution_similarity": {
+          "mean": 0.9624794058420568,
+          "min": 0.9532317443387849,
+          "max": 0.9784903855506741
+        },
+        "figures_match": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "silent_repair_rate": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    "newton_laws": {
+      "verified": false,
+      "runs": [
+        {
+          "item_count_match": 1.0,
+          "type_accuracy": 1.0,
+          "stem_similarity": 0.977657419149377,
+          "stem_exact_match": 0.75,
+          "options_exact_match": 0.9,
+          "correct_answer_accuracy": 1.0,
+          "raw_answer_accuracy": 1.0,
+          "solution_similarity": 0.794692545506,
+          "figures_match": 1.0,
+          "silent_repair_rate": 0.0
+        },
+        {
+          "item_count_match": 1.0,
+          "type_accuracy": 1.0,
+          "stem_similarity": 0.9775549335251885,
+          "stem_exact_match": 0.75,
+          "options_exact_match": 0.9,
+          "correct_answer_accuracy": 1.0,
+          "raw_answer_accuracy": 1.0,
+          "solution_similarity": 0.8215184504555197,
+          "figures_match": 1.0,
+          "silent_repair_rate": 0.0
+        },
+        {
+          "item_count_match": 1.0,
+          "type_accuracy": 1.0,
+          "stem_similarity": 0.977657419149377,
+          "stem_exact_match": 0.75,
+          "options_exact_match": 0.9,
+          "correct_answer_accuracy": 1.0,
+          "raw_answer_accuracy": 1.0,
+          "solution_similarity": 0.8224344809898709,
+          "figures_match": 1.0,
+          "silent_repair_rate": 0.0
+        }
+      ],
+      "summary": {
+        "item_count_match": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "type_accuracy": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "stem_similarity": {
+          "mean": 0.9776232572746475,
+          "min": 0.9775549335251885,
+          "max": 0.977657419149377
+        },
+        "stem_exact_match": {
+          "mean": 0.75,
+          "min": 0.75,
+          "max": 0.75
+        },
+        "options_exact_match": {
+          "mean": 0.9,
+          "min": 0.9,
+          "max": 0.9
+        },
+        "correct_answer_accuracy": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "raw_answer_accuracy": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "solution_similarity": {
+          "mean": 0.8128818256504635,
+          "min": 0.794692545506,
+          "max": 0.8224344809898709
+        },
+        "figures_match": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "silent_repair_rate": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    }
+  },
+  "overall_field_means": {
+    "item_count_match": 1.0,
+    "type_accuracy": 1.0,
+    "stem_similarity": 0.9758023163867892,
+    "stem_exact_match": 0.675,
+    "options_exact_match": 0.8458333333333333,
+    "correct_answer_accuracy": 1.0,
+    "raw_answer_accuracy": 1.0,
+    "solution_similarity": 0.8876806157462602,
+    "figures_match": 1.0,
+    "silent_repair_rate": 0.0
+  }
+}

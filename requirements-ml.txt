@@ -1,0 +1,2 @@
+# ML / Evaluation harness uses Python stdlib (difflib, re, statistics) + core requirements.txt
+-r requirements.txt

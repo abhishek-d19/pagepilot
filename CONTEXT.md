@@ -50,3 +50,4 @@ CONTEXT.md
 - [x] 13. Terminal InDesign runner (`run_indesign.sh`) + `reports/indesign_log.txt` + `output/indesign_output.pdf` (3 pages), `output/page1_preview.png`, `output/page2_preview.png` verified on Adobe InDesign 2027
 - [x] 14. Streamlit Web UI (`app.py`) + `README.md` web app instructions
 - [x] 15. Unseen data hardening (`raw_answer`, blank options, odd `$`), `newton_laws` test assets, & README documentation
+- [x] 16. (Branch `v2-ml`) LLM evaluation harness (`eval/build_gold_templates.py`, `eval/evaluate.py`, `eval/gold/*.json`, `eval/results/*`, `app.py` Model evaluation tab)

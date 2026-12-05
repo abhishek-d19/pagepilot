@@ -1,0 +1,183 @@
+{
+  "verified": false,
+  "source": "data/raw/chapter_raw.txt",
+  "title": "CHAPTER 1: KINEMATICS (JEE PHYSICS)",
+  "subject": "JEE Physics",
+  "items": [
+    {
+      "item_id": "theory_1",
+      "type": "theory",
+      "number": null,
+      "topic": "Uniformly Accelerated Motion",
+      "difficulty": null,
+      "options": null,
+      "correct_answer": null,
+      "raw_answer": null,
+      "solution": null,
+      "figures": [],
+      "stem": "When a particle moves along a straight line with constant acceleration a, its velocity v and displacement s after time t (starting with initial velocity u) are governed by:\nv = u + at\ns = ut + ½at²\nv^2 = u^2 + 2as\nNote: Displacement in the nth second is given by s_n = u + a/2 * (2n - 1)."
+    },
+    {
+      "item_id": "q_1",
+      "type": "question",
+      "number": 1,
+      "topic": "1D Motion",
+      "difficulty": "easy",
+      "options": {
+        "A": "15 m",
+        "B": "25 m",
+        "C": "50 m",
+        "D": "10 m"
+      },
+      "correct_answer": "B",
+      "raw_answer": "B",
+      "solution": "Using s = ut + ½at², with u = 0, a = 2 m/s^2, t = 5 s:\ns = 0 + 0.5 * 2 * 5^2 = 25 m.",
+      "figures": [],
+      "stem": "A cyclist starts from rest and accelerates uniformly at 2 m/s^2 for 5 seconds. What is the distance covered by the cyclist in this time?"
+    },
+    {
+      "item_id": "q_2",
+      "type": "question",
+      "number": 2,
+      "topic": "Graphs",
+      "difficulty": "medium",
+      "options": {
+        "A": "12 m",
+        "B": "18 m",
+        "C": "24 m",
+        "D": "30 m"
+      },
+      "correct_answer": "B",
+      "raw_answer": "B",
+      "solution": "Area under the v-t graph gives displacement. From t=0 to 4s it forms a rectangle of height 3 m/s (area = 12 m), and from t=4 to 6s a triangle of base 2s and height 6 m/s (area = 6 m). Total = 18 m.",
+      "figures": [
+        "fig_q2.png"
+      ],
+      "stem": "The velocity-time graph of a particle moving in a straight line is shown in fig_q2.png. Find the total displacement of the particle from t = 0 to t = 6 s."
+    },
+    {
+      "item_id": "q_3",
+      "type": "question",
+      "number": 3,
+      "topic": "1D Motion",
+      "difficulty": "medium",
+      "options": {
+        "A": "2",
+        "B": "4",
+        "C": "8",
+        "D": "16"
+      },
+      "correct_answer": "B",
+      "raw_answer": "B",
+      "solution": "Since $H = \\frac{u^2{2g}$ (proportional to u^2), doubling u increases H by a factor of 2^2 = 4.",
+      "figures": [],
+      "stem": "A ball is thrown vertically upwards with speed u. The maximum height H reached by the ball is given by H = \\frac{u^2}{2g}. If the initial speed is doubled, by what factor does the maximum height increase?"
+    },
+    {
+      "item_id": "theory_2",
+      "type": "theory",
+      "number": null,
+      "topic": "Projectile Motion",
+      "difficulty": null,
+      "options": null,
+      "correct_answer": null,
+      "raw_answer": null,
+      "solution": null,
+      "figures": [],
+      "stem": "For a projectile launched with speed u at an angle \\theta with the horizontal (neglecting air resistance):\nTime of flight: T = 2u sin(\\theta) / g\nHorizontal range: R = u^2 sin(2\\theta) / g\nEquation of trajectory: y = x tan(\\theta) - \\frac{g x^2}{2 u^2 \\cos^2(\\theta)}"
+    },
+    {
+      "item_id": "q_4",
+      "type": "question",
+      "number": 4,
+      "topic": "Projectile Motion",
+      "difficulty": "hard",
+      "options": {
+        "A": "40 m",
+        "B": "60 m",
+        "C": "80 m",
+        "D": "30 m"
+      },
+      "correct_answer": "B",
+      "raw_answer": "B",
+      "solution": "Time to fall 45 m vertically is t = sqrt(2h/g) = sqrt(90/10) = 3 s. Horizontal distance = 20 * 3 = 60 m.",
+      "figures": [
+        "fig_q4.png"
+      ],
+      "stem": "A stone is projected from a cliff of height 45 m with a horizontal velocity of 20 m/s as shown in fig_q4.png. Taking g = 10 m/s², find the horizontal distance from the base of the cliff where the stone lands."
+    },
+    {
+      "item_id": "q_5",
+      "type": "question",
+      "number": 5,
+      "topic": "Relative Velocity",
+      "difficulty": "easy",
+      "options": {
+        "A": "4 s",
+        "B": "5 s",
+        "C": "8 s",
+        "D": "10 s"
+      },
+      "correct_answer": "B",
+      "raw_answer": "B",
+      "solution": "Relative speed v_rel = 15 + 25 = 40 m/s. Total distance = 100 + 100 = 200 m. Time = 200 / 40 = 5 s.",
+      "figures": [],
+      "stem": "Two trains A and B of lengths 100 m each move on parallel tracks in opposite directions with speeds 15 m/s and 25 m/s respectively. How long do they take to cross each other completely?"
+    },
+    {
+      "item_id": "q_5_b",
+      "type": "question",
+      "number": 5,
+      "topic": "Projectile Motion",
+      "difficulty": "medium",
+      "options": {
+        "A": "20 m/s",
+        "B": "20√3 m/s",
+        "C": "40 m/s",
+        "D": "0 m/s"
+      },
+      "correct_answer": "B",
+      "raw_answer": "B",
+      "solution": null,
+      "figures": [],
+      "stem": "A projectile is fired at an angle of 30° with the horizontal with speed 40 m/s. Take g = 10 m/s^2. What is its speed at the highest point of its trajectory?"
+    },
+    {
+      "item_id": "q_6",
+      "type": "question",
+      "number": 6,
+      "topic": "Vectors & Motion",
+      "difficulty": "hard",
+      "options": {
+        "A": "40 s",
+        "B": "50 s",
+        "C": "66.7 s"
+      },
+      "correct_answer": "D",
+      "raw_answer": "D",
+      "solution": "For the shortest path (perpendicular to the bank), the resultant velocity across the river is v_perp = sqrt(5^2 - 3^2) = 4 m/s. Time = 200 / 4 = 50 s.",
+      "figures": [
+        "fig_q6.png"
+      ],
+      "stem": "Refer to fig_q6.png. A boat capable of moving at 5 m/s in still water wants to cross a 200 m wide river flowing at 3 m/s along the shortest possible path. What time does it take to cross?"
+    },
+    {
+      "item_id": "q_7",
+      "type": "question",
+      "number": 7,
+      "topic": "1D Motion",
+      "difficulty": "easy",
+      "options": {
+        "A": "2 m/s²",
+        "B": "4 m/s²",
+        "C": "6 m/s²",
+        "D": "8 m/s²"
+      },
+      "correct_answer": "B",
+      "raw_answer": "B",
+      "solution": "Using v^2 = u^2 + 2as, we get 30^2 = 10^2 + 2a(100), so 800 = 200a, hence a = 4 m/s^2.",
+      "figures": [],
+      "stem": "A car accelerates from 10 m/s to 30 m/s while covering a distance of 100 m. What is its uniform acceleration?"
+    }
+  ]
+}
